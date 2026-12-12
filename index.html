@@ -2169,11 +2169,11 @@
       </div>
       <div class="kpi success">
         <strong id="bookedNumbers">0</strong>
-        <span id="bookedPercent">إجمالي الحجوزات (0.0%)</span>
+        <span id="bookedPercent">الحجوزات من المتواصل معهم (0.0%)</span>
       </div>
     </section>
 
-    <h2 class="section-title">المقارنة بين الأطباء (مرتبة حسب نسبة الحجز)</h2>
+    <h2 class="section-title">المقارنة بين الأطباء (مرتبة حسب نسبة الحجز من الأرقام التي تم التواصل معها)</h2>
     <table class="comparison-table">
       <thead>
         <tr>
@@ -2182,7 +2182,7 @@
           <th>تم التواصل</th>
           <th>لم يتم التواصل</th>
           <th>الحجوزات</th>
-          <th>نسبة الحجز</th>
+          <th>نسبة الحجز من المتواصل معهم</th>
         </tr>
       </thead>
       <tbody id="comparisonBody"></tbody>
@@ -2201,7 +2201,7 @@
     </table>
 
     <h2 class="section-title">التفاصيل لكل طبيب</h2>
-    <p class="section-hint">أضيفي الحالات لكل طبيب من زر «إضافة حالة». اكتبي «تم الحجز» لحساب نسبة الحجز تلقائيًا، و«لم يتم التواصل» لحساب الأرقام غير المتواصل معها.</p>
+    <p class="section-hint">أضيفي الحالات لكل طبيب من زر «إضافة حالة». يُحسب «تم التواصل» بجمع أعداد الحالات عدا «لم يتم التواصل». عدّلي عدد كل حالة من خانة العدد في بطاقة الطبيب.</p>
     <div class="doctor-grid" id="doctorGrid"></div>
 
     <section class="recommendations">
@@ -2304,7 +2304,21 @@
     }
 
     function doctorContacted(doctor) {
-      return Math.max(0, numberValue(doctor.total) - doctorNoContact(doctor));
+      return doctor.statuses.reduce((sum, status) => {
+        const name = normalizeStatusName(status.name);
+        return name && name !== "لم يتم التواصل"
+          ? sum + numberValue(status.count)
+          : sum;
+      }, 0);
+    }
+
+    function doctorBookingRate(doctor) {
+      const contacted = doctorContacted(doctor);
+      return contacted ? doctorBooked(doctor) / contacted : 0;
+    }
+
+    function doctorBookingRatePercent(doctor) {
+      return percent(doctorBooked(doctor), doctorContacted(doctor));
     }
 
     function render(renderCards = true) {
@@ -2327,12 +2341,12 @@
       document.getElementById("notContactedPercent").textContent =
         `لم يتم التواصل (${percent(totals.noContact, totals.total)})`;
       document.getElementById("bookedPercent").textContent =
-        `إجمالي الحجوزات (${percent(totals.booked, totals.total)})`;
+        `الحجوزات من المتواصل معهم (${percent(totals.booked, totals.contacted)})`;
 
       const ranked = doctors
         .map(doctor => ({
           doctor,
-          rate: numberValue(doctor.total) ? doctorBooked(doctor) / numberValue(doctor.total) : 0
+          rate: doctorBookingRate(doctor)
         }))
         .sort((a, b) => b.rate - a.rate);
 
@@ -2343,7 +2357,7 @@
           <td data-label="تم التواصل">${doctorContacted(doctor)}</td>
           <td data-label="لم يتم التواصل">${doctorNoContact(doctor)}</td>
           <td data-label="الحجوزات">${doctorBooked(doctor)}</td>
-          <td data-label="نسبة الحجز">${percent(doctorBooked(doctor), numberValue(doctor.total))}</td>
+          <td data-label="نسبة الحجز من المتواصل معهم">${doctorBookingRatePercent(doctor)}</td>
         </tr>
       `).join("") + `
         <tr class="total-row">
@@ -2352,7 +2366,7 @@
           <td data-label="تم التواصل">${totals.contacted}</td>
           <td data-label="لم يتم التواصل">${totals.noContact}</td>
           <td data-label="الحجوزات">${totals.booked}</td>
-          <td data-label="نسبة الحجز">${percent(totals.booked, totals.total)}</td>
+          <td data-label="نسبة الحجز من المتواصل معهم">${percent(totals.booked, totals.contacted)}</td>
         </tr>
       `;
 
@@ -2429,14 +2443,12 @@
       const text = document.getElementById("recommendationsText");
       if (text.dataset.userEdited !== "true" || !text.value) {
         const weakest = [...doctors].sort((a, b) => {
-          const aRate = numberValue(a.total) ? doctorBooked(a) / numberValue(a.total) : 0;
-          const bRate = numberValue(b.total) ? doctorBooked(b) / numberValue(b.total) : 0;
-          return aRate - bRate;
+          return doctorBookingRate(a) - doctorBookingRate(b);
         })[0];
         const whatsapp = allStatusCount("تواصل / إرسال واتساب");
         const repeated = allStatusCount("مكرر");
         text.value =
-          `1. أفضل أداء: ${bestDoctor?.name || "غير محدد"} بأعلى نسبة حجز (${percent(doctorBooked(bestDoctor || { statuses: [] }), numberValue(bestDoctor?.total))}) بواقع ${doctorBooked(bestDoctor || { statuses: [] })} حجوزات.\n` +
+          `1. أفضل أداء: ${bestDoctor?.name || "غير محدد"} بأعلى نسبة حجز من المتواصل معهم (${bestDoctor ? doctorBookingRatePercent(bestDoctor) : "0.0%"}) بواقع ${bestDoctor ? doctorBooked(bestDoctor) : 0} حجوزات.\n` +
           `2. أضعف نتيجة: ${weakest?.name || "غير محدد"} — يوصى بإعادة مراجعة توزيع الأرقام والأوقات المناسبة للاتصال.\n` +
           `3. أرقام لم يتم التواصل معها (${totals.noContact} رقم): يوصى بإتمام التواصل معها في أقرب وقت.\n` +
           `4. الأرقام المكررة (${repeated} رقم): يفضل مراجعة فلترة الأرقام قبل التوزيع.\n` +
