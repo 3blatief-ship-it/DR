@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>تقرير الحملة الإعلانية</title>
   <style>
     :root {
@@ -2616,7 +2617,7 @@
 
     const themeToggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("campaignTheme");
-    const initialTheme = savedTheme || "dark";
+    const initialTheme = savedTheme === "dark" ? "dark" : "light";
 
     function applyTheme(theme) {
       document.body.classList.toggle("dark", theme === "dark");
