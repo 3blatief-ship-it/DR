@@ -2465,11 +2465,11 @@
       </div>
       <div class="kpi success">
         <strong id="bookedNumbers">0</strong>
-        <span id="bookedPercent">الحجوزات من المتواصل معهم (0.0%)</span>
+        <span id="bookedPercent">نسبة الحجوزات من الإجمالي (0.0%)</span>
       </div>
     </section>
 
-    <h2 class="section-title">المقارنة بين الأطباء (مرتبة حسب نسبة الحجز من الأرقام التي تم التواصل معها)</h2>
+    <h2 class="section-title">المقارنة بين الأطباء (مرتبة حسب نسبة الحجز من إجمالي الأرقام)</h2>
     <table class="comparison-table">
       <thead>
         <tr>
@@ -2478,7 +2478,7 @@
           <th>تم التواصل</th>
           <th>لم يتم التواصل</th>
           <th>الحجوزات</th>
-          <th>نسبة الحجز من المتواصل معهم</th>
+          <th>نسبة الحجز من إجمالي الأرقام</th>
         </tr>
       </thead>
       <tbody id="comparisonBody"></tbody>
@@ -2609,12 +2609,12 @@
     }
 
     function doctorBookingRate(doctor) {
-      const contacted = doctorContacted(doctor);
-      return contacted ? doctorBooked(doctor) / contacted : 0;
+      const total = numberValue(doctor.total);
+      return total ? doctorBooked(doctor) / total : 0;
     }
 
     function doctorBookingRatePercent(doctor) {
-      return percent(doctorBooked(doctor), doctorContacted(doctor));
+      return percent(doctorBooked(doctor), numberValue(doctor.total));
     }
 
     function render(renderCards = true) {
@@ -2637,7 +2637,7 @@
       document.getElementById("notContactedPercent").textContent =
         `لم يتم التواصل (${percent(totals.noContact, totals.total)})`;
       document.getElementById("bookedPercent").textContent =
-        `الحجوزات من المتواصل معهم (${percent(totals.booked, totals.contacted)})`;
+        `نسبة الحجوزات من الإجمالي (${percent(totals.booked, totals.total)})`;
 
       const ranked = doctors
         .map(doctor => ({
@@ -2653,7 +2653,7 @@
           <td data-label="تم التواصل">${doctorContacted(doctor)}</td>
           <td data-label="لم يتم التواصل">${doctorNoContact(doctor)}</td>
           <td data-label="الحجوزات">${doctorBooked(doctor)}</td>
-          <td data-label="نسبة الحجز من المتواصل معهم">${doctorBookingRatePercent(doctor)}</td>
+          <td data-label="نسبة الحجز من إجمالي الأرقام">${doctorBookingRatePercent(doctor)}</td>
         </tr>
       `).join("") + `
         <tr class="total-row">
@@ -2662,7 +2662,7 @@
           <td data-label="تم التواصل">${totals.contacted}</td>
           <td data-label="لم يتم التواصل">${totals.noContact}</td>
           <td data-label="الحجوزات">${totals.booked}</td>
-          <td data-label="نسبة الحجز من المتواصل معهم">${percent(totals.booked, totals.contacted)}</td>
+          <td data-label="نسبة الحجز من إجمالي الأرقام">${percent(totals.booked, totals.total)}</td>
         </tr>
       `;
 
@@ -2744,7 +2744,7 @@
         const whatsapp = allStatusCount("تواصل / إرسال واتساب");
         const repeated = allStatusCount("مكرر");
         text.value =
-          `1. أفضل أداء: ${bestDoctor?.name || "غير محدد"} بأعلى نسبة حجز من المتواصل معهم (${bestDoctor ? doctorBookingRatePercent(bestDoctor) : "0.0%"}) بواقع ${bestDoctor ? doctorBooked(bestDoctor) : 0} حجوزات.\n` +
+          `1. أفضل أداء: ${bestDoctor?.name || "غير محدد"} بأعلى نسبة حجز من إجمالي الأرقام (${bestDoctor ? doctorBookingRatePercent(bestDoctor) : "0.0%"}) بواقع ${bestDoctor ? doctorBooked(bestDoctor) : 0} حجوزات.\n` +
           `2. أضعف نتيجة: ${weakest?.name || "غير محدد"} — يوصى بإعادة مراجعة توزيع الأرقام والأوقات المناسبة للاتصال.\n` +
           `3. أرقام لم يتم التواصل معها (${totals.noContact} رقم): يوصى بإتمام التواصل معها في أقرب وقت.\n` +
           `4. الأرقام المكررة (${repeated} رقم): يفضل مراجعة فلترة الأرقام قبل التوزيع.\n` +
