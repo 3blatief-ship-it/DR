@@ -1985,6 +1985,50 @@
         gap: 8px;
       }
 
+      .header {
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      .header-meta {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .header-meta > div {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .header .date-picker,
+      .header-meta .date-picker {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 44px;
+        min-height: 44px;
+        padding: 8px 10px;
+        box-sizing: border-box;
+        direction: ltr;
+        text-align: left;
+        font-size: 16px;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      .header-meta .branch-input {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 44px;
+        box-sizing: border-box;
+      }
+
       .toolbar-branch {
         flex: 1 1 auto;
         min-width: 0;
@@ -2402,7 +2446,7 @@
       <div><h1>تقرير الحملة الإعلانية</h1></div>
       <div class="header-meta">
         <div>الفرع : <input id="headerBranch" class="branch-input" type="text" value="" placeholder="اسم الفرع"></div>
-        <div>تاريخ التقرير : <input id="headerDate" class="date-picker" type="date" value="2026-12-09" aria-label="اختاري تاريخ التقرير"></div>
+        <div>تاريخ التقرير : <input id="headerDate" class="date-picker" type="date" aria-label="اختاري تاريخ التقرير"></div>
       </div>
     </header>
 
@@ -2813,6 +2857,14 @@
     const headerDate = document.getElementById("headerDate");
     const reportBranch = document.getElementById("reportBranch");
     const headerBranch = document.getElementById("headerBranch");
+
+    const today = new Date();
+    const localToday = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+    headerDate.value = localToday;
 
     const savedDate = localStorage.getItem("campaignReportDate");
     if (savedDate && /^\d{4}-\d{2}-\d{2}$/.test(savedDate)) {
