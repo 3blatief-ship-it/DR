@@ -1446,9 +1446,23 @@
       body.dark .report .header,
       body.dark.palette-teal .report .header,
       body.dark.palette-purple .report .header {
-        color: #ffffff !important;
-        background: linear-gradient(135deg, #1748c3, #3974eb) !important;
+        color: #172033 !important;
+        background: #f4f7fb !important;
+        border: 1px solid #d4dce6 !important;
         box-shadow: none !important;
+      }
+
+      .header h1,
+      .header .dashboard-header-caption {
+        color: #172033 !important;
+      }
+
+      .header input,
+      .header select {
+        color: #172033 !important;
+        background: #ffffff !important;
+        border: 1px solid #d4dce6 !important;
+        color-scheme: light !important;
       }
 
       th,
@@ -2432,6 +2446,8 @@
       .booking-filters,
       .booking-form,
       .booking-row-actions,
+      .header::after,
+      #dashboardPage .campaign-scene,
       #recommendationsText {
         display: none !important;
       }
@@ -2478,9 +2494,15 @@
         flex-wrap: nowrap !important;
         border-radius: 14px !important;
         padding: 20px 24px !important;
-        color: #ffffff !important;
-        background: linear-gradient(135deg, #1748c3, #3974eb) !important;
+        color: #172033 !important;
+        background: #f4f7fb !important;
+        border: 1px solid #d4dce6 !important;
         box-shadow: none !important;
+      }
+
+      .header h1,
+      .header .dashboard-header-caption {
+        color: #172033 !important;
       }
 
       .header-meta {
@@ -2496,6 +2518,10 @@
       .header-meta .date-picker {
         width: 138px !important;
         min-width: 138px !important;
+        color: #172033 !important;
+        background: #ffffff !important;
+        border: 1px solid #d4dce6 !important;
+        color-scheme: light !important;
       }
 
       .kpis {
