@@ -4977,7 +4977,9 @@
     }
 
     function countedContacted(doctor) {
-      return Math.min(doctorContacted(doctor), numberValue(doctor.total));
+      const statusContacted = doctorContacted(doctor);
+      const campaignBookings = doctorCampaignBookings(doctor);
+      return Math.min(statusContacted + campaignBookings, numberValue(doctor.total));
     }
 
     function countedNoContact(doctor) {
@@ -5524,7 +5526,7 @@
       } else {
         document.querySelectorAll("[data-contacted-count]").forEach(element => {
           const index = Number(element.dataset.contactedCount);
-          if (doctors[index]) element.textContent = doctorContacted(doctors[index]);
+          if (doctors[index]) element.textContent = countedContacted(doctors[index]);
         });
       }
       renderRecommendations(totals);
@@ -5588,7 +5590,7 @@
               </div>
             `).join("")}
             <button class="add-status" type="button" data-add-status="${index}">+ إضافة حالة</button>
-            <div class="contact-summary">تم التواصل <span class="rate-badge" data-contacted-count="${index}">${doctorContacted(doctor)}</span></div>
+            <div class="contact-summary">تم التواصل <span class="rate-badge" data-contacted-count="${index}">${countedContacted(doctor)}</span></div>
           </div>
         </article>
       `).join("");
