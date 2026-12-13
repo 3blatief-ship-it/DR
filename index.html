@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <title>تقرير الحملة الإعلانية</title>
+  <title>لوحة متابعة الحملة والحجوزات</title>
   <style>
     :root {
       --navy: #153b70;
@@ -254,6 +254,20 @@
       color: var(--text);
     }
 
+    .toolbar select.branch-select {
+      width: 150px;
+      min-width: 138px;
+      height: 38px;
+      margin-inline-start: 6px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--text);
+      font: inherit;
+      text-align: center;
+    }
+
     .report {
       width: 1080px;
       min-height: 1450px;
@@ -285,7 +299,8 @@
       line-height: 1.25;
     }
 
-    .header input {
+    .header input,
+    .header select {
       border: 0;
       background: transparent;
       color: #dfeaff;
@@ -304,7 +319,8 @@
       direction: rtl;
     }
 
-    .header-meta input {
+    .header-meta input,
+    .header-meta select {
       direction: rtl;
       text-align: right;
     }
@@ -330,13 +346,25 @@
     .header-meta .branch-input {
       width: 150px;
       padding: 5px 7px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      text-align: center;
+      color-scheme: light;
+    }
+
+    .header-meta .branch-input option {
+      background: #fff;
+      color: #172033;
     }
 
     .kpis {
       direction: rtl;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 14px;
       margin: 18px 0;
     }
@@ -356,6 +384,7 @@
     .kpi:nth-child(2) { animation-delay: 70ms; }
     .kpi:nth-child(3) { animation-delay: 140ms; }
     .kpi:nth-child(4) { animation-delay: 210ms; }
+    .kpi:nth-child(5) { animation-delay: 280ms; }
 
     .kpi:hover {
       transform: translateY(-4px);
@@ -475,7 +504,9 @@
     .doctor-name:focus,
     .number-input:focus,
     .toolbar input:focus,
-    .header input:focus {
+    .toolbar select:focus,
+    .header input:focus,
+    .header select:focus {
       outline: 3px solid color-mix(in srgb, var(--blue) 22%, transparent);
       border-color: var(--blue);
       transition: outline 160ms ease, border-color 160ms ease;
@@ -693,7 +724,8 @@
       color: var(--ink);
     }
 
-    .toolbar input[type="text"] {
+    .toolbar input[type="text"],
+    .toolbar select.branch-select {
       height: 38px;
       min-width: 138px;
       border: 1px solid var(--line);
@@ -787,7 +819,7 @@
     }
 
     .kpis {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
       margin: 16px 0 22px;
     }
@@ -1003,7 +1035,8 @@
         gap: 8px;
       }
       .toolbar label { display: grid; gap: 5px; }
-      .toolbar input[type="text"] { width: 100%; min-width: 0; }
+      .toolbar input[type="text"],
+      .toolbar select.branch-select { width: 100%; min-width: 0; }
       .header { align-items: flex-start; flex-direction: column; gap: 14px; }
       .header-meta { flex-wrap: wrap; }
       .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -1652,7 +1685,8 @@
 
       body.dark .number-input,
       body.dark .status-name,
-      body.dark .toolbar input[type="text"] {
+      body.dark .toolbar input[type="text"],
+      body.dark .toolbar select.branch-select {
         background: #131d2b;
         border-color: rgba(165, 186, 218, .16);
         color: #e8eef9;
@@ -1832,6 +1866,155 @@
       gap: 8px;
     }
 
+    .page-panel[hidden] { display: none !important; }
+
+    .page-nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px 0;
+    }
+
+    .page-nav button {
+      min-width: 150px;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px 12px 0 0;
+      background: var(--toolbar-bg);
+      color: var(--muted);
+      font: inherit;
+      font-weight: 800;
+    }
+
+    .page-nav button.active {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .booking-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .booking-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .booking-filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .booking-filters label,
+    .booking-form label {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .booking-filters input,
+    .booking-filters select,
+    .booking-form input,
+    .booking-form select {
+      width: 100%;
+      min-width: 0;
+      min-height: 38px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--input-bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--panel-bg);
+    }
+
+    .booking-form[hidden] { display: none !important; }
+    .booking-form .section-title { grid-column: 1 / -1; margin: 0; }
+
+    .booking-form-actions {
+      display: flex;
+      align-items: end;
+      grid-column: 1 / -1;
+      gap: 8px;
+    }
+
+    .booking-table-wrap { overflow-x: auto; }
+    .booking-table { min-width: 760px; }
+
+    .booking-row-actions {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .booking-row-actions button {
+      min-height: 30px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 11px;
+    }
+
+    .booking-row-actions .edit-booking {
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+    }
+
+    .booking-row-actions .delete-booking {
+      background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+      color: var(--danger);
+    }
+
+    .booking-status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .booking-status.attended {
+      background: color-mix(in srgb, var(--success) 12%, var(--surface));
+      color: var(--success);
+    }
+
+    .booking-status.noShow {
+      background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+      color: var(--danger);
+    }
+
+    .booking-error {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--danger);
+      font-size: 12px;
+    }
+
+    .storage-hint {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
     .status-entry .number-input {
       width: 76px;
       min-width: 76px;
@@ -1959,24 +2142,71 @@
     }
 
     .toolbar-branch label { width: 100%; }
-    .toolbar-branch input { flex: 1; min-width: 0; }
+    .toolbar-branch input,
+    .toolbar-branch select { flex: 1; min-width: 0; }
 
-    .comparison-table,
     .summary-table {
       width: 100%;
       table-layout: fixed;
     }
 
-    .comparison-table th:first-child,
-    .comparison-table td:first-child { width: 23%; }
-
-    .comparison-table th:not(:first-child),
-    .comparison-table td:not(:first-child) { width: 15.4%; }
-
     .summary-table th:first-child,
     .summary-table td:first-child { width: 50%; }
 
     @media (max-width: 620px) {
+      .page-nav { padding-inline: 8px; }
+      .page-nav button { flex: 1; min-width: 0; padding: 9px 6px; }
+      .booking-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .booking-toolbar { grid-template-columns: 1fr; }
+      .booking-toolbar > button { width: 100%; }
+      .booking-form { grid-template-columns: 1fr; padding: 12px; }
+      .booking-form .section-title { grid-column: 1; }
+      .booking-form-actions { align-items: stretch; }
+      .booking-table-wrap { overflow: visible; }
+      .booking-table {
+        display: block;
+        min-width: 0;
+        border: 0;
+        overflow: visible;
+      }
+      .booking-table thead { display: none; }
+      .booking-table tbody {
+        display: grid;
+        gap: 9px;
+      }
+      .booking-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        background: var(--card-bg);
+      }
+      .booking-table tbody td {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--panel-bg);
+        overflow-wrap: anywhere;
+      }
+      .booking-table tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+      }
+      .booking-table tbody td:first-child,
+      .booking-table tbody td:last-child { grid-column: 1 / -1; }
+      .booking-table tbody td:last-child { align-items: flex-start; }
+      .booking-row-actions { justify-content: flex-start; }
+      .booking-table tbody td[colspan] { grid-column: 1 / -1; }
+    }
+
       .toolbar {
         position: relative;
         flex-direction: row;
@@ -2058,22 +2288,18 @@
       .header-meta { gap: 10px; }
       .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-      .comparison-table,
       .summary-table {
         display: block;
         table-layout: auto;
       }
 
-      .comparison-table thead,
       .summary-table thead { display: none; }
 
-      .comparison-table tbody,
       .summary-table tbody {
         display: grid;
         gap: 9px;
       }
 
-      .comparison-table tbody tr,
       .summary-table tbody tr {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2084,7 +2310,6 @@
         background: var(--surface);
       }
 
-      .comparison-table tbody td,
       .summary-table tbody td {
         display: flex;
         min-width: 0;
@@ -2102,7 +2327,6 @@
         overflow-wrap: anywhere;
       }
 
-      .comparison-table tbody td::before,
       .summary-table tbody td::before {
         content: attr(data-label);
         color: var(--muted);
@@ -2110,24 +2334,9 @@
         font-weight: 600;
       }
 
-      .comparison-table tbody td:first-child,
       .summary-table tbody td:first-child { grid-column: 1 / -1; }
 
-      .comparison-table tbody td:first-child {
-        background: var(--brand-soft);
-        color: var(--brand-strong);
-        font-size: 14px;
-        font-weight: 800;
-      }
-
-      .comparison-table tbody td:first-child::before,
       .summary-table tbody td:first-child::before { display: none; }
-
-      .comparison-table tbody tr.total-row td {
-        background: var(--brand-soft);
-        color: var(--brand-strong);
-        font-weight: 800;
-      }
 
       .summary-table tbody tr.empty-row {
         display: block;
@@ -2139,7 +2348,7 @@
       .doctor-card { min-width: 0; }
       .doctor-head { gap: 5px; }
       .doctor-name { width: 45%; }
-    }
+    
 
     @media (min-width: 621px) and (max-width: 900px) {
       .toolbar {
@@ -2215,9 +2424,27 @@
       .remove-doctor,
       .remove-status,
       .add-status,
+      .page-nav,
+      #newBookingButton,
+      .booking-filters,
+      .booking-form,
+      .booking-row-actions,
       #recommendationsText {
         display: none !important;
       }
+
+      body:not(.showing-bookings) #bookingsPage,
+      body.showing-bookings #dashboardPage {
+        display: none !important;
+      }
+
+      body.showing-bookings #bookingsPage {
+        display: block !important;
+      }
+
+      .booking-table { min-width: 0 !important; table-layout: fixed !important; }
+      .booking-table th:last-child,
+      .booking-table td:last-child { display: none !important; }
 
       .report {
         width: 194mm !important;
@@ -2270,7 +2497,7 @@
 
       .kpis {
         display: grid !important;
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
         gap: 12px !important;
         margin: 16px 0 22px !important;
       }
@@ -2415,38 +2642,1864 @@
       }
     }
   </style>
+  <style id="responsive-polish">
+    @media screen {
+      body {
+        min-width: 320px;
+        background:
+          radial-gradient(circle at 8% 0%, rgba(37, 99, 168, .08), transparent 25rem),
+          radial-gradient(circle at 95% 100%, rgba(20, 125, 98, .06), transparent 22rem),
+          #f2f5f9;
+      }
+
+      .toolbar {
+        padding-inline: clamp(12px, 3vw, 36px);
+      }
+
+      .page-nav {
+        width: min(100% - 32px, 1360px);
+        margin-inline: auto;
+        gap: 8px;
+      }
+
+      .page-nav button {
+        min-height: 44px;
+        border-radius: 13px 13px 0 0;
+        transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+      }
+
+      .report {
+        width: min(1360px, calc(100% - 32px));
+        padding: clamp(16px, 2.2vw, 30px);
+        border-radius: 24px;
+      }
+
+      .header {
+        min-height: 112px;
+        flex-wrap: wrap;
+        gap: 16px 24px;
+        padding: clamp(18px, 2.4vw, 30px);
+        border-radius: 20px;
+      }
+
+      .header h1 {
+        font-size: clamp(22px, 2vw, 28px);
+      }
+
+      .header-meta {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+      }
+
+      .kpis {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: clamp(10px, 1.2vw, 16px);
+        margin: 20px 0 30px;
+      }
+
+      .booking-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .kpi {
+        min-width: 0;
+        min-height: 126px;
+        padding: 28px 12px 16px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, var(--surface), var(--surface-2));
+        box-shadow: 0 6px 18px rgba(31, 45, 76, .055);
+      }
+
+      .kpi::before {
+        top: 14px;
+        right: 16px;
+        width: 36px;
+        height: 4px;
+      }
+
+      .kpi strong {
+        font-size: clamp(27px, 3vw, 36px);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .kpi span {
+        max-width: 100%;
+        line-height: 1.55;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+
+      .kpi.success {
+        background: linear-gradient(145deg, color-mix(in srgb, var(--success) 5%, var(--surface)), color-mix(in srgb, var(--success) 11%, var(--surface)));
+      }
+
+      .section-title {
+        line-height: 1.6;
+      }
+
+      .doctor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .doctor-card {
+        min-width: 0;
+        border-radius: 18px;
+        background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--surface-2) 45%, var(--surface)));
+      }
+
+      .doctor-card.best {
+        border-width: 1px;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 8%, transparent), var(--elevation-card);
+      }
+
+      .doctor-head {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 11px 12px;
+      }
+
+      .doctor-name {
+        flex: 1 1 120px;
+        width: auto;
+        min-width: 0;
+      }
+
+      .doctor-total {
+        font-size: 12px;
+      }
+
+      .status-grid {
+        padding: 12px;
+      }
+
+      .status-entry {
+        gap: 8px;
+      }
+
+      .status-name,
+      .number-input {
+        min-height: 38px;
+        border-radius: 10px;
+      }
+
+      .booking-toolbar {
+        gap: 14px;
+        margin: 22px 0;
+      }
+
+      .booking-filters {
+        gap: 12px;
+      }
+
+      .booking-filters input,
+      .booking-filters select,
+      .booking-form input,
+      .booking-form select {
+        min-height: 42px;
+        border-radius: 11px;
+      }
+
+      .booking-form {
+        border-radius: 18px;
+      }
+
+      .booking-table {
+        border-radius: 16px;
+      }
+
+      .booking-table th {
+        line-height: 1.5;
+      }
+
+      :where(button, input, select, textarea):focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--brand) 28%, transparent);
+        outline-offset: 2px;
+      }
+    }
+
+    @media screen and (min-width: 621px) and (max-width: 1100px) {
+      .kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .kpis:not(.booking-kpis) .kpi:last-child {
+        grid-column: 2;
+      }
+
+      .booking-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .doctor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .booking-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .booking-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 620px) {
+      #dashboardPage .header {
+        gap: 12px;
+      }
+
+      .toolbar {
+        padding: 10px 12px;
+      }
+
+      .page-nav {
+        width: calc(100% - 20px);
+        padding: 12px 0 0;
+      }
+
+      .page-nav button {
+        min-height: 42px;
+        padding-inline: 8px;
+        font-size: 13px;
+      }
+
+      .report {
+        width: calc(100% - 20px);
+        margin: 12px auto 24px;
+        padding: 14px;
+        border-radius: 20px;
+      }
+
+      .header {
+        min-height: 0;
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+
+      .header-meta {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .header-meta > div {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .header-meta .branch-input,
+      .header .date-picker {
+        width: 100% !important;
+        min-width: 0;
+        height: 42px;
+        padding-inline: 10px;
+      }
+
+      .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 16px 0 24px;
+      }
+
+      .kpis:not(.booking-kpis) .kpi:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 5px);
+      }
+
+      .booking-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .kpi {
+        min-height: 112px;
+        padding: 25px 8px 13px;
+        border-radius: 15px;
+      }
+
+      .kpi strong {
+        font-size: 29px;
+      }
+
+      .kpi span {
+        font-size: 11.5px;
+      }
+
+      .section-title {
+        margin-top: 24px;
+        font-size: 15px;
+      }
+
+      .doctor-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+      }
+
+      .doctor-head {
+        flex-wrap: nowrap;
+      }
+
+      .booking-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .booking-toolbar > button {
+        width: 100%;
+      }
+
+      .booking-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .booking-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .booking-form .section-title,
+      .booking-form-actions {
+        grid-column: 1;
+      }
+
+      .booking-form-actions {
+        align-items: stretch;
+      }
+
+      .booking-table tbody tr {
+        border-radius: 15px;
+        padding: 9px;
+      }
+
+      .booking-table tbody td {
+        border-radius: 9px;
+      }
+    }
+
+    @media screen and (max-width: 380px) {
+      .report {
+        width: calc(100% - 12px);
+        padding: 10px;
+      }
+
+      .toolbar-branch label {
+        gap: 5px;
+        font-size: 12px;
+      }
+
+      .toolbar input[type="text"] {
+        min-width: 0;
+      }
+
+      .kpi {
+        min-height: 104px;
+      }
+
+      .kpi strong {
+        font-size: 26px;
+      }
+
+      .booking-filters {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media screen and (prefers-reduced-motion: reduce) {
+      .kpi,
+      .doctor-card,
+      .page-nav button {
+        transition: none;
+      }
+    }
+
+    @media screen {
+      #dashboardPage.report {
+        width: min(1080px, calc(100% - 32px));
+        padding: clamp(18px, 2.4vw, 28px);
+        border-radius: 12px;
+        box-shadow: 0 12px 32px rgba(7, 30, 90, .10);
+      }
+
+      #dashboardPage .header {
+        display: flex;
+        min-height: 0;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 24px;
+        border-radius: 7px 7px 2px 2px;
+        background: linear-gradient(135deg, var(--navy), var(--blue));
+        box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .12);
+      }
+
+      #dashboardPage .header > div:first-child {
+        flex: 0 0 auto;
+      }
+
+      #dashboardPage .header h1 {
+        font-size: 24px;
+      }
+
+      #dashboardPage .header-meta {
+        display: flex;
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: clamp(8px, 1vw, 16px);
+        width: auto;
+        min-width: 0;
+      }
+
+      #dashboardPage .header-meta > div {
+        display: flex;
+        flex: 0 1 auto;
+        align-items: center;
+        gap: 6px;
+        width: auto;
+        min-width: 0;
+        white-space: nowrap;
+      }
+
+      #dashboardPage .header-meta .branch-input {
+        width: clamp(110px, 14vw, 190px) !important;
+        min-width: 0;
+      }
+
+      #dashboardPage .header .date-picker {
+        width: clamp(130px, 14vw, 170px);
+        min-width: 0;
+      }
+
+      #dashboardPage .kpis {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        margin: 18px 0;
+      }
+
+      #dashboardPage .kpi {
+        min-height: 92px;
+        padding: 14px 10px 12px;
+        border-radius: 10px;
+        background: var(--panel-bg);
+        box-shadow: none;
+      }
+
+      #dashboardPage .kpi::before {
+        display: none;
+      }
+
+      #dashboardPage .kpi strong {
+        font-size: 29px;
+        font-weight: 700;
+      }
+
+      #dashboardPage .kpi span {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      #dashboardPage .analysis-warning:not([hidden]) {
+        margin: -4px 0 16px;
+        padding: 10px 12px;
+        border: 1px solid #e8c66d;
+        border-radius: 8px;
+        background: #fff8df;
+        color: #765400;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      #dashboardPage .section-title {
+        margin: 20px 0 8px;
+        padding-right: 10px;
+        border-right: 5px solid var(--blue);
+        font-size: 18px;
+      }
+
+      #dashboardPage .comparison-table {
+        table-layout: fixed;
+        margin-bottom: 22px;
+        font-size: 11px;
+      }
+
+      #dashboardPage .comparison-table th,
+      #dashboardPage .comparison-table td {
+        padding: 8px 6px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+
+      #dashboardPage .comparison-table th:first-child,
+      #dashboardPage .comparison-table td:first-child {
+        width: 12%;
+      }
+
+      #dashboardPage .comparison-table th:not(:first-child),
+      #dashboardPage .comparison-table td:not(:first-child) {
+        width: 9.77%;
+      }
+
+      #dashboardPage .doctor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 12px 0 20px;
+      }
+
+      #dashboardPage .doctor-card {
+        border-radius: 10px;
+        background: var(--card-bg);
+        box-shadow: none;
+      }
+
+      #dashboardPage .doctor-head {
+        min-height: 0;
+        padding: 7px 9px;
+        background: var(--card-head-bg);
+      }
+
+      #dashboardPage .status-grid {
+        padding: 8px 10px 10px;
+        row-gap: 6px;
+      }
+
+      #dashboardPage .recommendations {
+        margin-top: 15px;
+        padding: 10px 14px;
+        border-radius: 7px;
+      }
+    }
+
+    @media screen and (min-width: 621px) and (max-width: 1000px) {
+      #dashboardPage .kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      #dashboardPage .kpi:last-child {
+        grid-column: 2;
+      }
+
+      #dashboardPage .doctor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 1100px) {
+      #dashboardPage .comparison-table {
+        display: block;
+        table-layout: auto;
+        border: 0;
+        overflow: visible;
+      }
+
+      #dashboardPage .comparison-table thead {
+        display: none;
+      }
+
+      #dashboardPage .comparison-table tbody {
+        display: grid;
+        gap: 10px;
+      }
+
+      #dashboardPage .comparison-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 9px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card-bg);
+      }
+
+      #dashboardPage .comparison-table tbody td {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 8px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--panel-bg);
+        text-align: right;
+      }
+
+      #dashboardPage .comparison-table tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      #dashboardPage .comparison-table tbody td:first-child {
+        grid-column: 1 / -1;
+        background: var(--card-head-bg);
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      #dashboardPage .comparison-table tbody td:first-child::before {
+        display: none;
+      }
+
+      #dashboardPage .comparison-table tbody tr.total-row td {
+        background: var(--total-bg);
+        color: var(--navy);
+        font-weight: 800;
+      }
+    }
+
+    @media screen and (max-width: 620px) {
+      #dashboardPage.report {
+        width: calc(100% - 20px);
+        padding: 14px;
+      }
+
+      #dashboardPage .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 18px 14px;
+      }
+
+      #dashboardPage .header-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+      }
+
+      #dashboardPage .header-meta > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        gap: 5px;
+        min-width: 0;
+        white-space: normal;
+      }
+
+      #dashboardPage .header-meta .branch-input {
+        width: 100% !important;
+        min-width: 0;
+        height: 42px;
+      }
+
+      #dashboardPage .header .date-picker {
+        width: 100%;
+        min-width: 0;
+        height: 42px;
+      }
+
+      #dashboardPage .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      #dashboardPage .kpi:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 5px);
+      }
+
+      #dashboardPage .doctor-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+  <style id="toolbar-navigation-and-dashboard-actions">
+    .toolbar {
+      flex-wrap: nowrap;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-controls > button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .toolbar-controls .theme-toggle {
+      display: inline-flex;
+      width: 48px;
+      min-width: 48px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .toolbar-actions {
+      width: 270px;
+      padding: 10px;
+    }
+
+    .toolbar-actions .menu-heading {
+      padding: 7px 10px 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .toolbar-actions .menu-heading-secondary {
+      margin-top: 5px;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+    }
+
+    .toolbar-actions .menu-page,
+    .toolbar-actions .menu-future {
+      min-height: 42px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 750;
+    }
+
+    .toolbar-actions .menu-page {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .toolbar-actions .menu-page.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .toolbar-actions .menu-page:not(.active):hover {
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+    }
+
+    .toolbar-actions .menu-future {
+      justify-content: space-between;
+      background: transparent;
+      color: var(--muted);
+      cursor: not-allowed;
+      opacity: .7;
+    }
+
+    .toolbar-actions .menu-future span {
+      color: var(--brand-strong);
+      font-size: 10px;
+    }
+
+    .dashboard-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 22px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-2);
+    }
+
+    #dashboardPage .kpis {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    #dashboardPage .comparison-table th:first-child,
+    #dashboardPage .comparison-table td:first-child {
+      width: 18%;
+    }
+
+    #dashboardPage .comparison-table th:not(:first-child),
+    #dashboardPage .comparison-table td:not(:first-child) {
+      width: 16.4%;
+    }
+
+    #dashboardPage .header-meta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .doctor-section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 22px 0 8px;
+    }
+
+    .doctor-section-heading .section-title {
+      margin: 0 0 5px;
+    }
+
+    .doctor-section-heading .section-hint {
+      margin: 0;
+    }
+
+    .doctor-section-heading #addDoctorBtn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      box-shadow: 0 5px 14px color-mix(in srgb, var(--brand) 18%, transparent);
+      font: inherit;
+      font-weight: 800;
+    }
+
+    #dashboardPage .campaign-booking-entry {
+      display: flex;
+      grid-column: 1 / -1;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      margin: 3px 0 5px;
+      padding: 9px 10px;
+      border: 1px solid color-mix(in srgb, var(--brand) 16%, var(--line));
+      border-radius: 11px;
+      background: var(--brand-soft);
+    }
+
+    .campaign-booking-entry > span {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .campaign-booking-entry strong {
+      color: var(--brand-strong);
+      font-size: 12px;
+    }
+
+    .campaign-booking-entry small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    #dashboardPage .campaign-booking-input {
+      width: 74px;
+      min-width: 74px;
+      min-height: 36px;
+      border-radius: 9px;
+      background: var(--surface);
+      font-weight: 800;
+    }
+
+    .dashboard-footer-buttons {
+      display: grid;
+      width: min(100%, 900px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .dashboard-footer-buttons button {
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font: inherit;
+      font-weight: 800;
+    }
+
+    body.dark .dashboard-footer-actions {
+      border-color: var(--line);
+      background: var(--surface-2);
+    }
+
+    @media screen and (max-width: 900px) {
+      .toolbar {
+        flex-wrap: wrap;
+      }
+
+      .toolbar-branch {
+        flex: 1 1 220px;
+      }
+
+      .toolbar-controls {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      #dashboardPage .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 620px) {
+      .toolbar {
+        gap: 8px;
+      }
+
+      .toolbar-branch {
+        flex: 1 1 100%;
+      }
+
+      .toolbar-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+      }
+
+      .toolbar-controls > button,
+      .toolbar-controls .toolbar-menu,
+      .toolbar-controls .menu-toggle {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .toolbar-controls > button {
+        justify-content: center;
+        padding-inline: 6px;
+        font-size: 12px;
+      }
+
+      .toolbar-controls .theme-toggle {
+        width: 100%;
+        min-width: 0;
+      }
+
+      #dashboardPage .header-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .toolbar-actions {
+        width: min(270px, calc(100vw - 24px));
+      }
+
+      .doctor-section-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .doctor-section-heading #addDoctorBtn {
+        width: 100%;
+      }
+
+      #dashboardPage .kpi:last-child {
+        grid-column: auto;
+        justify-self: stretch;
+        width: auto;
+      }
+
+      .dashboard-footer-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+        padding: 15px;
+      }
+
+      .dashboard-footer-buttons {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .dashboard-footer-buttons button {
+        min-width: 0;
+        padding-inline: 7px;
+        font-size: 12px;
+      }
+    }
+
+    @media print {
+      .kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+
+      .doctor-section-heading {
+        display: block !important;
+      }
+
+      #addDoctorBtn,
+      #resetBtn,
+      .dashboard-footer-actions {
+        display: none !important;
+      }
+    }
+  </style>
+  <style id="readability-polish">
+    .toolbar-branch {
+      flex: 0 1 420px;
+      max-width: 420px;
+      min-width: 0;
+    }
+
+    .toolbar-branch label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-branch input,
+    .toolbar-branch select {
+      flex: 1 1 auto;
+      max-width: 300px;
+    }
+
+    .toolbar-controls {
+      margin-inline-start: auto;
+    }
+
+    #dashboardPage .header {
+      gap: clamp(20px, 2.4vw, 32px);
+      isolation: isolate;
+    }
+
+    #dashboardPage .campaign-scene {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 25%;
+      width: 22%;
+      z-index: 0;
+      overflow: hidden;
+      opacity: .42;
+      pointer-events: none;
+    }
+
+    #dashboardPage .campaign-scene canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 12px rgba(111, 218, 255, .18));
+    }
+
+    #dashboardPage .dashboard-header-caption {
+      margin: 4px 0 0;
+      color: rgba(255, 255, 255, .76);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    #dashboardPage .header > div:not(.campaign-scene) {
+      position: relative;
+      z-index: 1;
+    }
+
+    #dashboardPage .header-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: clamp(14px, 2vw, 24px);
+    }
+
+    #dashboardPage .header-meta > div {
+      justify-content: center;
+    }
+
+    #dashboardPage .comparison-table {
+      font-size: 12px;
+    }
+
+    .archive-status {
+      margin: 12px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .archive-save-control {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .archive-save-status {
+      max-width: 180px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .archive-save-status.is-success {
+      color: #15803d;
+    }
+
+    .archive-save-status.is-error {
+      color: var(--danger);
+    }
+
+    body.dark .archive-save-status.is-success {
+      color: #9ce0b5;
+    }
+
+    .archive-branch-picker,
+    .archive-branch-reports {
+      padding: clamp(16px, 2.5vw, 26px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+      box-shadow: var(--elevation-card);
+    }
+
+    .archive-branch-picker {
+      animation: archive-panel-in 360ms ease-out both;
+    }
+
+    .archive-branch-picker-heading {
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .archive-branch-picker-heading h2,
+    .archive-branch-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(18px, 2vw, 24px);
+    }
+
+    .archive-branch-picker-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .archive-branch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .archive-branch-card {
+      display: flex;
+      min-width: 0;
+      min-height: 104px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: linear-gradient(145deg, var(--card-bg), var(--panel-bg));
+      color: var(--text);
+      text-align: right;
+      animation: archive-panel-in 360ms ease-out both;
+      animation-delay: calc(var(--branch-index) * 35ms);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .archive-branch-card:hover,
+    .archive-branch-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--brand);
+      box-shadow: 0 9px 22px color-mix(in srgb, var(--brand) 14%, transparent);
+    }
+
+    .archive-branch-card strong {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .archive-branch-count {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .archive-branch-count.is-empty {
+      background: var(--panel-bg);
+      color: var(--muted);
+    }
+
+    .archive-branch-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .archive-branch-heading span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .archive-report-layout {
+      display: grid;
+      grid-template-columns: minmax(270px, .85fr) minmax(0, 2fr);
+      align-items: start;
+      gap: 16px;
+    }
+
+    .archive-reports-panel {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .archive-report-details {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .archive-report-details > .archive-empty {
+      margin: 0;
+    }
+
+    #archiveSnapshot > .section-title:first-child {
+      margin-top: 0;
+    }
+
+    #archiveSavedAt {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .archive-reports-panel h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .archive-report-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .archive-report-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px;
+      align-items: stretch;
+      gap: 8px;
+      animation: archive-panel-in 280ms ease-out both;
+    }
+
+    .archive-report-card {
+      display: grid;
+      width: 100%;
+      height: auto;
+      min-width: 0;
+      min-height: 84px;
+      align-content: center;
+      gap: 5px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel-bg);
+      color: var(--text);
+      text-align: right;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    }
+
+    .archive-report-card:hover {
+      transform: translateX(-2px);
+      border-color: var(--brand);
+    }
+
+    .archive-report-card[aria-pressed="true"] {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      box-shadow: inset -3px 0 0 var(--brand);
+    }
+
+    .archive-report-card strong {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .archive-report-card bdi,
+    #archiveSnapshotDate {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .archive-report-card span,
+    .archive-report-card small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .archive-delete-button {
+      min-width: 46px;
+      height: 44px;
+      min-height: 44px;
+      align-self: center;
+      padding: 8px;
+      border: 1px solid color-mix(in srgb, var(--danger) 28%, var(--line));
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+      color: var(--danger);
+      font-size: 11px;
+    }
+
+    .archive-delete-button:hover {
+      border-color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 13%, var(--surface));
+    }
+
+    .archive-list-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .archive-empty {
+      padding: 16px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @keyframes archive-panel-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .archive-kpis {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .archive-comparison {
+      width: 100%;
+      table-layout: fixed;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .archive-comparison th:first-child,
+    .archive-comparison td:first-child {
+      width: 18%;
+    }
+
+    .archive-comparison th:not(:first-child),
+    .archive-comparison td:not(:first-child) {
+      width: 16.4%;
+    }
+
+    @media screen and (max-width: 1100px) {
+      .archive-branch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .archive-report-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .archive-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .archive-kpis .kpi:last-child {
+        grid-column: auto;
+      }
+
+      #archivePage .archive-comparison {
+        display: block;
+        table-layout: auto;
+        border: 0;
+      }
+
+      #archivePage .archive-comparison thead {
+        display: none;
+      }
+
+      #archivePage .archive-comparison tbody {
+        display: grid;
+        gap: 10px;
+      }
+
+      #archivePage .archive-comparison tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 9px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card-bg);
+      }
+
+      #archivePage .archive-comparison tbody td {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 8px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--panel-bg);
+        text-align: right;
+      }
+
+      #archivePage .archive-comparison tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      #archivePage .archive-comparison tbody td:first-child {
+        grid-column: 1 / -1;
+        background: var(--card-head-bg);
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      #archivePage .archive-comparison tbody td:first-child::before {
+        display: none;
+      }
+
+      #archivePage .archive-comparison tbody tr.total-row td {
+        background: var(--total-bg);
+        color: var(--navy);
+        font-weight: 800;
+      }
+    }
+
+    @media screen and (max-width: 900px) {
+      .toolbar-branch {
+        flex: 1 1 260px;
+        max-width: none;
+      }
+
+      .toolbar-branch input,
+      .toolbar-branch select {
+        max-width: none;
+      }
+
+      .toolbar-controls {
+        margin-inline-start: 0;
+      }
+
+      #dashboardPage .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      #dashboardPage .campaign-scene {
+        display: none;
+      }
+
+      .archive-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .archive-toolbar {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .archive-status {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media screen {
+      body.dark {
+        --ink: #f0f3f8;
+        --text: #e7edf5;
+        --muted: #c1ccda;
+        --surface: #1b242f;
+        --surface-2: #222c38;
+        --line: #394656;
+        --panel-bg: #202a36;
+        --card-bg: #202a36;
+        --card-head-bg: #293442;
+        --row-even-bg: #222d39;
+        --total-bg: #2b3745;
+        --input-bg: #151e29;
+        --brand-soft: #27313d;
+        background: #111821;
+      }
+
+      body.dark .toolbar {
+        background: #18212b;
+        border-bottom-color: #354251;
+        box-shadow: none;
+      }
+
+      body.dark .report {
+        background: #1a232e;
+        border-color: #354251;
+        box-shadow: none;
+      }
+
+      body.dark #dashboardPage .header,
+      body.dark #bookingsPage .header,
+      body.dark #archivePage .header {
+        background: linear-gradient(135deg, #2a3747, #354357);
+        box-shadow: none;
+      }
+
+      body.dark #dashboardPage .campaign-scene {
+        opacity: .34;
+      }
+
+      body.dark .kpi,
+      body.dark .doctor-card,
+      body.dark .recommendations,
+      body.dark .booking-form {
+        background: #202a36;
+        border-color: #394656;
+        box-shadow: none;
+      }
+
+      body.dark .kpi.success {
+        background: #25322f;
+        border-color: #3a4a46;
+      }
+
+      body.dark .kpi.success strong {
+        color: #a9dec9;
+      }
+
+      body.dark .doctor-head {
+        background: #293442;
+      }
+
+      body.dark .campaign-booking-entry {
+        background: #26313d;
+        border-color: #3a4858;
+      }
+
+      body.dark .campaign-booking-entry strong {
+        color: #e5ebf3;
+      }
+
+      body.dark table {
+        background: #1b2530;
+        border-color: #394656;
+      }
+
+      body.dark th {
+        background: #303d4d;
+        color: #f3f6fa;
+      }
+
+      body.dark td {
+        color: #e4eaf2;
+        border-bottom-color: #303b49;
+      }
+
+      body.dark tbody tr:nth-child(even) td {
+        background: #222d39;
+      }
+
+      body.dark tbody tr:not(.total-row):hover td {
+        background: #293543;
+      }
+
+      body.dark tbody tr.total-row td {
+        color: #f0f3f8;
+        background: #2b3745;
+      }
+
+      body.dark .section-title {
+        color: #f0f3f8;
+        border-right-color: #8392a5;
+      }
+
+      body.dark .section-hint,
+      body.dark .storage-hint,
+      body.dark .booking-filters label,
+      body.dark .booking-form label {
+        color: #c1ccda;
+        font-size: 13px;
+      }
+
+      body.dark .toolbar label {
+        color: #d7dfe9;
+      }
+
+      body.dark .doctor-name,
+      body.dark .number-input,
+      body.dark .status-name,
+      body.dark .booking-filters input,
+      body.dark .booking-filters select,
+      body.dark .booking-form input,
+      body.dark .booking-form select {
+        border-color: #465364;
+        background: #171f2a;
+        color: #eef2f7;
+      }
+
+      body.dark .booking-status {
+        background: #2b3745;
+        color: #e5ebf3;
+      }
+
+      body.dark .booking-status.attended {
+        background: #263a33;
+        color: #b4e6ce;
+      }
+
+      body.dark .booking-status.noShow {
+        background: #402d33;
+        color: #f2c0c6;
+      }
+
+      body.dark .booking-row-actions .edit-booking {
+        background: #2b3745;
+        color: #dce5ef;
+      }
+
+      body.dark .booking-row-actions .delete-booking {
+        background: #402d33;
+        color: #f2c0c6;
+      }
+    }
+
+    @media screen and (max-width: 620px) {
+      .archive-branch-picker,
+      .archive-branch-reports {
+        padding: 14px;
+      }
+
+      .archive-branch-grid {
+        gap: 8px;
+      }
+
+      .archive-branch-card {
+        min-height: 92px;
+        padding: 12px;
+      }
+
+      .archive-branch-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      .archive-branch-picker,
+      .archive-branch-heading,
+      .archive-reports-panel,
+      #campaignScene {
+        display: none !important;
+      }
+    }
+  </style>
+  <style id="phone-layout-fixes">
+    @media screen and (max-width: 900px) {
+      #dashboardPage .comparison-table tbody td,
+      #archivePage .archive-comparison tbody td {
+        width: auto !important;
+      }
+
+      #dashboardPage .comparison-table tbody td:first-child,
+      #archivePage .archive-comparison tbody td:first-child {
+        grid-column: 1 / -1;
+        width: auto !important;
+      }
+    }
+
+    @media screen and (max-width: 620px) {
+      .toolbar {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 8px;
+        padding: 9px 12px;
+      }
+
+      body.showing-dashboard .toolbar-branch {
+        display: none;
+      }
+
+      .toolbar-branch {
+        width: 100%;
+        max-width: none;
+        flex: none;
+      }
+
+      .toolbar-branch label {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        justify-content: initial;
+        gap: 8px;
+      }
+
+      .toolbar-branch select {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        min-height: 42px;
+      }
+
+      .toolbar-controls {
+        display: flex;
+        width: 100%;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        margin-inline-start: 0;
+      }
+
+      .toolbar-controls > button,
+      .toolbar-controls .toolbar-menu,
+      .toolbar-controls .menu-toggle {
+        width: 46px;
+        min-width: 46px;
+        height: 44px;
+      }
+
+      .toolbar-controls .theme-toggle {
+        width: 46px;
+        min-width: 46px;
+        flex: 0 0 46px;
+      }
+
+      .toolbar-controls .toolbar-menu {
+        flex: 0 0 46px;
+        position: static;
+      }
+
+      .toolbar-actions {
+        top: calc(100% + 6px);
+        right: 12px;
+        bottom: auto;
+        left: auto;
+        z-index: 1000;
+        width: min(270px, calc(100vw - 24px));
+      }
+
+      #dashboardPage .header {
+        gap: 10px;
+        padding: 16px;
+      }
+
+      #dashboardPage .header-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      #dashboardPage .header-meta > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+        gap: 5px;
+      }
+
+      #dashboardPage .header-meta .branch-input,
+      #dashboardPage .header-meta .date-picker {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 44px;
+        min-height: 44px;
+        padding-inline: 8px;
+      }
+
+      #archivePage .archive-report-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #archivePage .archive-branch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #archivePage .archive-report-details {
+        padding: 12px;
+      }
+
+      #archivePage .archive-report-item {
+        grid-template-columns: minmax(0, 1fr) 44px;
+        gap: 6px;
+      }
+
+      #archivePage .archive-delete-button {
+        width: 44px;
+        min-width: 44px;
+      }
+
+      #bookingsPage .booking-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 380px) {
+      #dashboardPage .header-meta {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #bookingsPage .booking-filters {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #archivePage .archive-branch-card {
+        padding: 10px;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="showing-dashboard">
   <div class="toolbar">
     <div class="toolbar-branch">
       <label>الفرع : 
-        <input id="reportBranch" type="text" value="" placeholder="اسم الفرع">
+        <select id="reportBranch" class="branch-select" aria-label="فرع التقرير"></select>
       </label>
     </div>
-    <div class="toolbar-menu">
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة" title="القائمة" aria-haspopup="true" aria-expanded="false" aria-controls="toolbarActions">
-        <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path class="menu-line-top" d="M4 7h16"></path>
-          <path class="menu-line-middle" d="M4 12h16"></path>
-          <path class="menu-line-bottom" d="M4 17h16"></path>
-        </svg>
-      </button>
-      <div class="toolbar-actions" id="toolbarActions" hidden>
-        <button class="secondary" id="resetBtn" type="button">استعادة المثال</button>
-        <button class="secondary" id="addDoctorBtn" type="button">+ إضافة طبيب</button>
-        <button class="secondary theme-toggle" id="themeToggle" type="button">☀️ الوضع الفاتح</button>
-        <button class="secondary theme-toggle" id="paletteToggle" type="button">🎨 الأزرق</button>
-        <button class="primary" id="printBtn" type="button">طباعة / حفظ PDF</button>
+    <div class="toolbar-controls">
+      <button class="secondary theme-toggle" id="themeToggle" type="button" aria-label="التبديل إلى الوضع الداكن" title="التبديل إلى الوضع الداكن">🌙</button>
+      <button class="secondary theme-toggle" id="paletteToggle" type="button" aria-label="تغيير الثيم الحالي: الأزرق" title="تغيير الثيم الحالي: الأزرق">🎨</button>
+      <div class="toolbar-menu">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="قائمة الصفحات والإعدادات" title="قائمة الصفحات والإعدادات" aria-haspopup="true" aria-expanded="false" aria-controls="toolbarActions">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="menu-line-top" d="M4 7h16"></path>
+            <path class="menu-line-middle" d="M4 12h16"></path>
+            <path class="menu-line-bottom" d="M4 17h16"></path>
+          </svg>
+        </button>
+        <div class="toolbar-actions" id="toolbarActions" hidden>
+          <div class="menu-heading">صفحات لوحة التحكم</div>
+          <button class="menu-page active" type="button" data-page-target="dashboardPage" aria-current="page">لوحة التحكم</button>
+          <button class="menu-page" type="button" data-page-target="bookingsPage">الحجوزات والحضور</button>
+          <button class="menu-page" type="button" data-page-target="archivePage">أرشيف التقارير</button>
+          <div class="menu-heading menu-heading-secondary">إدارة الحساب</div>
+          <button class="menu-future" type="button" disabled>المستخدمون <span>قريبًا</span></button>
+          <button class="menu-future" type="button" disabled>الإعدادات <span>قريبًا</span></button>
+        </div>
       </div>
     </div>
   </div>
 
-  <main class="report">
+  <main class="report page-panel" id="dashboardPage">
     <header class="header">
-      <div><h1>تقرير الحملة الإعلانية</h1></div>
+      <div class="campaign-scene" id="campaignScene" aria-hidden="true"></div>
+      <div>
+        <h1>لوحة التحكم</h1>
+        <p class="dashboard-header-caption">متابعة أداء الحملات والفروع من مكان واحد</p>
+      </div>
       <div class="header-meta">
-        <div>الفرع : <input id="headerBranch" class="branch-input" type="text" value="" placeholder="اسم الفرع" style="width: 200px; text-align: center;" ></div>
-        <div>تاريخ التقرير : <input id="headerDate" class="date-picker" type="date" aria-label="اختاري تاريخ التقرير"></div>
+        <div>الفرع : <select id="headerBranch" class="branch-input" aria-label="فرع التقرير"></select></div>
+        <div>تاريخ التقرير : <input id="headerDate" class="date-picker" type="date" aria-label="تاريخ التقرير"></div>
       </div>
     </header>
 
@@ -2465,11 +4518,13 @@
       </div>
       <div class="kpi success">
         <strong id="bookedNumbers">0</strong>
-        <span id="bookedPercent">نسبة الحجوزات من الإجمالي (0.0%)</span>
+        <span id="bookedPercent">حجوزات الحملة من المتواصل معهم (0.0%)</span>
       </div>
     </section>
 
-    <h2 class="section-title">المقارنة بين الأطباء (مرتبة حسب نسبة الحجز من إجمالي الأرقام)</h2>
+    <p class="analysis-warning" id="analysisWarning" role="status" hidden></p>
+
+    <h2 class="section-title">أداء الأطباء في الحملة (مرتبة حسب نسبة حجوزات الحملة)</h2>
     <table class="comparison-table">
       <thead>
         <tr>
@@ -2477,27 +4532,20 @@
           <th>إجمالي الأرقام</th>
           <th>تم التواصل</th>
           <th>لم يتم التواصل</th>
-          <th>الحجوزات</th>
-          <th>نسبة الحجز من إجمالي الأرقام</th>
+          <th>حجوزات الحملة</th>
+          <th>نسبة حجز الحملة من المتواصل معهم</th>
         </tr>
       </thead>
       <tbody id="comparisonBody"></tbody>
     </table>
 
-    <h2 class="section-title">إجمالي حالات الأرقام (كل الأطباء)</h2>
-    <table class="summary-table">
-      <thead>
-        <tr>
-          <th>الحالة</th>
-          <th>العدد</th>
-          <th>النسبة من الإجمالي</th>
-        </tr>
-      </thead>
-      <tbody id="statusBody"></tbody>
-    </table>
-
-    <h2 class="section-title">التفاصيل لكل طبيب</h2>
-    <p class="section-hint">أضيفي الحالات لكل طبيب من زر «إضافة حالة». يُحسب «تم التواصل» بجمع أعداد الحالات عدا «لم يتم التواصل». عدّلي عدد كل حالة من خانة العدد في بطاقة الطبيب.</p>
+    <div class="doctor-section-heading">
+      <div>
+        <h2 class="section-title">تفاصيل التواصل لكل طبيب</h2>
+        <p class="section-hint">حدّث أرقام الحالات وعدد الحجوزات الناتجة عن الحملة لكل طبيب.</p>
+      </div>
+      <button class="primary" id="addDoctorBtn" type="button">+ إضافة طبيب</button>
+    </div>
     <div class="doctor-grid" id="doctorGrid"></div>
 
     <section class="recommendations">
@@ -2505,8 +4553,210 @@
       <textarea class="editable-area" id="recommendationsText"></textarea>
       <div class="print-recommendations" id="printRecommendations" aria-hidden="true"></div>
     </section>
+
+    <section class="dashboard-footer-actions" aria-label="إدارة الأطباء">
+      <div class="dashboard-footer-buttons">
+        <div class="archive-save-control">
+          <button class="primary" id="saveArchiveBtn" type="button">حفظ التقرير في الأرشيف</button>
+          <span class="archive-save-status" id="archiveSaveStatus" role="status" aria-live="polite"></span>
+        </div>
+        <button class="secondary" id="printBtn" type="button">طباعة / حفظ PDF</button>
+        <button class="secondary" id="resetBtn" type="button">استعادة المثال</button>
+      </div>
+    </section>
   </main>
 
+  <main class="report page-panel" id="bookingsPage" hidden>
+    <header class="header">
+      <div><h1>الحجوزات والحضور</h1></div>
+      <div class="header-meta">
+        <div>الفرع الحالي : <strong id="bookingsCurrentBranch">غير محدد</strong></div>
+      </div>
+    </header>
+
+    <section class="kpis booking-kpis" aria-label="ملخص الحجوزات والحضور">
+      <div class="kpi">
+        <strong id="bookingTotal">0</strong>
+        <span>إجمالي الحجوزات</span>
+      </div>
+      <div class="kpi success">
+        <strong id="bookingAttended">0</strong>
+        <span>حضر اليوم</span>
+      </div>
+      <div class="kpi">
+        <strong id="bookingNoShow">0</strong>
+        <span>لم يحضر اليوم</span>
+      </div>
+      <div class="kpi">
+        <strong id="bookingPending">0</strong>
+        <span>بانتظار الحضور</span>
+      </div>
+    </section>
+
+    <p class="section-hint">بيانات الحجوزات القديمة التي كانت محفوظة كأعداد فقط قد لا تحتوي على اسم المراجع أو تاريخ الحجز؛ أكملها من زر «تعديل» عند توفرها.</p>
+
+    <div class="booking-toolbar">
+      <div class="booking-filters">
+        <label>بحث بالاسم أو الهاتف
+          <input id="bookingSearch" type="search" placeholder="اكتب اسم المراجع أو رقمه">
+        </label>
+        <label>الطبيب
+          <select id="bookingDoctorFilter"><option value="">كل الأطباء</option></select>
+        </label>
+        <label>الفرع
+          <select id="bookingBranchFilter"><option value="">كل الفروع</option></select>
+        </label>
+        <label>الحالة
+          <select id="bookingOutcomeFilter">
+            <option value="">كل الحالات</option>
+            <option value="booked">بانتظار الحضور</option>
+            <option value="attended">حضر اليوم</option>
+            <option value="noShow">لم يحضر اليوم</option>
+          </select>
+        </label>
+        <label>من تاريخ
+          <input id="bookingDateFrom" type="date">
+        </label>
+        <label>إلى تاريخ
+          <input id="bookingDateTo" type="date">
+        </label>
+      </div>
+      <button class="primary" id="newBookingButton" type="button">+ إضافة حجز</button>
+    </div>
+
+    <form class="booking-form" id="bookingForm" hidden>
+      <h2 class="section-title" id="bookingFormTitle">إضافة حجز جديد</h2>
+      <p class="booking-error" id="bookingFormError" hidden></p>
+      <input id="bookingId" type="hidden">
+      <label>اسم المراجع
+        <input id="bookingPatientName" type="text" autocomplete="name" required>
+      </label>
+      <label>رقم الهاتف
+        <input id="bookingPatientPhone" type="tel" autocomplete="tel" inputmode="tel">
+      </label>
+      <label>تاريخ الحجز
+        <input id="bookingDate" type="date" required>
+      </label>
+      <label>الطبيب
+        <select id="bookingDoctor" required></select>
+      </label>
+      <label>الفرع
+        <select id="bookingBranch">
+          <option value="">اختر الفرع</option>
+        </select>
+      </label>
+      <label>حالة الحضور
+        <select id="bookingOutcome" required>
+          <option value="booked">بانتظار الحضور</option>
+          <option value="attended">حضر اليوم</option>
+          <option value="noShow">لم يحضر اليوم</option>
+        </select>
+      </label>
+      <div class="booking-form-actions">
+        <button class="primary" type="submit">حفظ الحجز</button>
+        <button class="secondary" id="cancelBookingButton" type="button">إلغاء</button>
+      </div>
+    </form>
+
+    <div class="booking-table-wrap">
+      <table class="booking-table">
+        <thead>
+          <tr>
+            <th>تاريخ الحجز</th>
+            <th>المراجع</th>
+            <th>الهاتف</th>
+            <th>الفرع</th>
+            <th>الطبيب</th>
+            <th>الحالة</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="bookingTableBody"></tbody>
+      </table>
+    </div>
+    <p class="storage-hint">تُحفظ بيانات الحجوزات تلقائيًا في هذا المتصفح على هذا الجهاز فقط.</p>
+  </main>
+
+  <main class="report page-panel" id="archivePage" hidden>
+    <header class="header">
+      <div><h1>أرشيف تقارير الحملة</h1></div>
+      <div class="header-meta">
+        <div>الفرع المختار : <strong id="archiveBranch">لم يتم الاختيار</strong></div>
+      </div>
+    </header>
+
+    <p class="storage-hint">اختر الفرع لعرض التقارير المحفوظة له. الأرشيف محلي على هذا الجهاز، وعرض التقارير القديمة لا يغيّر بيانات الحملة الحالية.</p>
+    <p class="archive-status" id="archiveStatus" role="status"></p>
+
+    <section class="archive-branch-picker" id="archiveBranchPicker" aria-labelledby="archiveBranchPickerTitle">
+      <div class="archive-branch-picker-heading">
+        <h2 id="archiveBranchPickerTitle">اختر الفرع</h2>
+        <p>اختر فرعًا لعرض تقاريره المحفوظة أو حذفها.</p>
+      </div>
+      <div class="archive-branch-grid" id="archiveBranchGrid"></div>
+    </section>
+
+    <section class="archive-branch-reports" id="archiveBranchReports" hidden>
+      <div class="archive-branch-heading">
+        <div>
+          <span>التقارير المحفوظة للفرع</span>
+          <h2 id="archiveSelectedBranch">-</h2>
+        </div>
+        <button class="secondary" id="changeArchiveBranch" type="button">تغيير الفرع</button>
+      </div>
+
+      <div class="archive-report-layout">
+        <section class="archive-reports-panel" aria-label="قائمة تقارير الفرع">
+          <h3>التقارير المحفوظة</h3>
+          <div class="archive-report-list" id="archiveReportsList" role="list"></div>
+          <p class="archive-list-empty" id="archiveListEmpty" hidden>لا توجد تقارير محفوظة لهذا الفرع بعد.</p>
+        </section>
+
+        <div class="archive-report-details">
+          <p class="archive-empty" id="archiveEmpty" hidden>اختر تقريرًا من القائمة لعرض تفاصيله.</p>
+          <section id="archiveSnapshot" hidden>
+            <h2 class="section-title">تقرير <bdi id="archiveSnapshotDate"></bdi></h2>
+            <section class="kpis archive-kpis" aria-label="ملخص الحملة المحفوظ">
+              <div class="kpi">
+                <strong id="archiveTotal">0</strong>
+                <span>إجمالي الأرقام</span>
+              </div>
+              <div class="kpi">
+                <strong id="archiveContacted">0</strong>
+                <span>تم التواصل</span>
+              </div>
+              <div class="kpi">
+                <strong id="archiveNoContact">0</strong>
+                <span>لم يتم التواصل</span>
+              </div>
+              <div class="kpi success">
+                <strong id="archiveCampaignBookings">0</strong>
+                <span>حجوزات الحملة</span>
+              </div>
+            </section>
+
+            <h3 class="section-title">تفاصيل الأطباء</h3>
+            <table class="comparison-table archive-comparison">
+              <thead>
+                <tr>
+                  <th>الطبيب</th>
+                  <th>إجمالي الأرقام</th>
+                  <th>تم التواصل</th>
+                  <th>لم يتم التواصل</th>
+                  <th>حجوزات الحملة</th>
+                  <th>نسبة حجز الحملة</th>
+                </tr>
+              </thead>
+              <tbody id="archiveComparisonBody"></tbody>
+            </table>
+            <p class="storage-hint" id="archiveSavedAt"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./three.min.js"></script>
   <script>
     const legacyStatusKeys = [
       ["booked", "تم الحجز"],
@@ -2518,26 +4768,69 @@
       ["noContact", "لم يتم التواصل"]
     ];
 
+    const attendanceStatusNames = ["تم الحجز", "حضر اليوم", "لم يحضر اليوم"];
+    const campaignArchiveKey = "campaignReportArchiveV2";
+    const legacyCampaignArchiveKey = "campaignReportArchiveV1";
+    const branchNames = [
+      "الطب المتقدم",
+      "ايرام",
+      "الشفاء",
+      "المروج",
+      "العقيق",
+      "العليا",
+      "الدمام",
+      "القصيم"
+    ];
+    const appointmentOutcomes = [
+      { value: "booked", label: "بانتظار الحضور" },
+      { value: "attended", label: "حضر اليوم" },
+      { value: "noShow", label: "لم يحضر اليوم" }
+    ];
+
+    function branchChoices(additionalBranches = []) {
+      return [...new Set([
+        ...branchNames,
+        ...additionalBranches.map(branch => String(branch || "").trim()).filter(Boolean)
+      ])];
+    }
+
+    function populateBranchSelect(select, selectedValue, placeholder, branches = branchNames) {
+      const selected = String(selectedValue || "").trim();
+      const choices = branchChoices([...branches, selected]);
+      select.innerHTML = `<option value="">${escapeHtml(placeholder)}</option>` +
+        choices.map(branch =>
+          `<option value="${escapeAttribute(branch)}">${escapeHtml(branch)}</option>`
+        ).join("");
+      select.value = selected;
+    }
+
     const exampleDoctors = [
-      { name: "د. الطبيب الأول", total: 0, statuses: [] },
-      { name: "د. الطبيب الثاني", total: 0, statuses: [] },
-      { name: "د. الطبيب الثالث", total: 0, statuses: [] },
-      { name: "د. الطبيب الرابع", total: 0, statuses: [] },
-      { name: "د. الطبيب الخامس", total: 0, statuses: [] }
+      { name: "د. الطبيب الأول", total: 0, campaignBookings: 0, statuses: attendanceStatusNames.map(name => ({ name, count: 0 })) },
+      { name: "د. الطبيب الثاني", total: 0, campaignBookings: 0, statuses: attendanceStatusNames.map(name => ({ name, count: 0 })) },
+      { name: "د. الطبيب الثالث", total: 0, campaignBookings: 0, statuses: attendanceStatusNames.map(name => ({ name, count: 0 })) },
+      { name: "د. الطبيب الرابع", total: 0, campaignBookings: 0, statuses: attendanceStatusNames.map(name => ({ name, count: 0 })) },
+      { name: "د. الطبيب الخامس", total: 0, campaignBookings: 0, statuses: attendanceStatusNames.map(name => ({ name, count: 0 })) }
     ];
 
     let doctors = loadDoctors();
     let animateInitialCards = true;
     let nextAnimatedDoctorIndex = null;
+    let selectedArchiveBranch = "";
+    let selectedArchiveDate = "";
 
     function loadDoctors() {
       try {
-        const saved = JSON.parse(localStorage.getItem("campaignDoctorsV3"));
+        const saved = JSON.parse(localStorage.getItem("campaignDoctorsV4"));
         if (Array.isArray(saved)) return saved;
 
-        const previous = JSON.parse(localStorage.getItem("campaignDoctorsV2"));
+        const previous = JSON.parse(localStorage.getItem("campaignDoctorsV3"));
         if (Array.isArray(previous) && previous.length) {
-          return previous.map(doctor => ({
+          return previous.map(addAttendanceStatuses);
+        }
+
+        const legacy = JSON.parse(localStorage.getItem("campaignDoctorsV2"));
+        if (Array.isArray(legacy) && legacy.length) {
+          return legacy.map(doctor => addAttendanceStatuses({
             name: doctor.name || "",
             total: numberValue(doctor.total),
             statuses: Array.isArray(doctor.statuses)
@@ -2552,7 +4845,23 @@
     }
 
     function saveDoctors() {
-      localStorage.setItem("campaignDoctorsV3", JSON.stringify(doctors));
+      localStorage.setItem("campaignDoctorsV4", JSON.stringify(doctors));
+    }
+
+    function addAttendanceStatuses(doctor) {
+      const statuses = Array.isArray(doctor.statuses)
+        ? doctor.statuses.map(status => ({
+            ...status,
+            name: canonicalStatusName(status.name)
+          }))
+        : [];
+      const existingNames = new Set(statuses.map(status => normalizeStatusName(status.name)));
+      attendanceStatusNames.forEach(name => {
+        if (!existingNames.has(normalizeStatusName(name))) {
+          statuses.push({ name, count: 0 });
+        }
+      });
+      return { ...doctor, statuses };
     }
 
     function numberValue(value) {
@@ -2564,35 +4873,121 @@
       return total ? (part / total * 100).toFixed(1) + "%" : "0.0%";
     }
 
+    function localDateValue(date = new Date()) {
+      return [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")
+      ].join("-");
+    }
+
     function normalizeDoctor(doctor) {
+      const savedStatuses = (Array.isArray(doctor.statuses) ? doctor.statuses : [])
+        .map(status => ({
+          name: canonicalStatusName(status.name),
+          count: numberValue(status.count)
+        }));
+      const appointments = Array.isArray(doctor.appointments)
+        ? doctor.appointments.map(normalizeAppointment)
+        : migrateAppointmentsFromStatuses(savedStatuses);
+      const legacyCampaignBookings = savedStatuses
+        .filter(status => status.name === "تم الحجز")
+        .reduce((sum, status) => sum + status.count, 0);
+      const importedCountBookings = appointments.filter(appointment =>
+        !appointment.date && !appointment.patientName && !appointment.phone
+      ).length;
+      const otherStatuses = savedStatuses.filter(status =>
+        !attendanceStatusNames.includes(status.name)
+      );
+
       return {
         name: doctor.name || "",
         total: numberValue(doctor.total),
-        statuses: Array.isArray(doctor.statuses)
-          ? doctor.statuses.map(status => ({
-              name: String(status.name || ""),
-              count: numberValue(status.count)
-            }))
-          : []
+        campaignBookings: doctor.campaignBookings === undefined
+          ? legacyCampaignBookings || importedCountBookings
+          : numberValue(doctor.campaignBookings),
+        appointments,
+        statuses: otherStatuses
       };
+    }
+
+    function normalizeAppointment(appointment) {
+      return {
+        id: String(appointment.id || newAppointmentId()),
+        date: /^\d{4}-\d{2}-\d{2}$/.test(String(appointment.date || ""))
+          ? String(appointment.date)
+          : "",
+        patientName: String(appointment.patientName || ""),
+        phone: String(appointment.phone || ""),
+        branch: String(appointment.branch || ""),
+        outcome: appointmentOutcomes.some(item => item.value === appointment.outcome)
+          ? appointment.outcome
+          : "booked"
+      };
+    }
+
+    function newAppointmentId() {
+      return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    }
+
+    function migrateAppointmentsFromStatuses(statuses) {
+      const counts = new Map(attendanceStatusNames.map(name => [name, 0]));
+      statuses.forEach(status => {
+        if (counts.has(status.name)) {
+          counts.set(status.name, counts.get(status.name) + status.count);
+        }
+      });
+
+      const attended = counts.get("حضر اليوم");
+      const noShow = counts.get("لم يحضر اليوم");
+      const total = Math.max(counts.get("تم الحجز"), attended + noShow);
+      const pending = total - attended - noShow;
+      return [
+        ...Array.from({ length: attended }, () => normalizeAppointment({ outcome: "attended" })),
+        ...Array.from({ length: noShow }, () => normalizeAppointment({ outcome: "noShow" })),
+        ...Array.from({ length: pending }, () => normalizeAppointment({ outcome: "booked" }))
+      ];
     }
 
     function normalizeStatusName(name) {
       return String(name || "").trim().replace(/\s+/g, " ");
     }
 
-    function statusCount(doctor, name) {
-      const target = normalizeStatusName(name);
-      return doctor.statuses.reduce((sum, status) =>
-        normalizeStatusName(status.name) === target ? sum + numberValue(status.count) : sum, 0);
+    function canonicalStatusName(name) {
+      const normalized = normalizeStatusName(name);
+      if (normalized === "حضر") return "حضر اليوم";
+      if (normalized === "لم يحضر" || normalized === "لم يحضراليوم") {
+        return "لم يحضر اليوم";
+      }
+      return normalized;
     }
 
-    function doctorBooked(doctor) {
-      return statusCount(doctor, "تم الحجز");
+    function statusCount(doctor, name) {
+      const target = canonicalStatusName(name);
+      return doctor.statuses.reduce((sum, status) =>
+        canonicalStatusName(status.name) === target ? sum + numberValue(status.count) : sum, 0);
+    }
+
+    function doctorCampaignBookings(doctor) {
+      return numberValue(doctor.campaignBookings);
     }
 
     function doctorNoContact(doctor) {
       return statusCount(doctor, "لم يتم التواصل");
+    }
+
+    function countedContacted(doctor) {
+      return Math.min(doctorContacted(doctor), numberValue(doctor.total));
+    }
+
+    function countedNoContact(doctor) {
+      const remaining = Math.max(0, numberValue(doctor.total) - countedContacted(doctor));
+      return Math.min(doctorNoContact(doctor), remaining);
+    }
+
+    function doctorCampaignBookingRate(doctor) {
+      const contacted = countedContacted(doctor);
+      return contacted ? doctorCampaignBookings(doctor) / contacted : 0;
     }
 
     function allStatusCount(name) {
@@ -2601,113 +4996,572 @@
 
     function doctorContacted(doctor) {
       return doctor.statuses.reduce((sum, status) => {
-        const name = normalizeStatusName(status.name);
-        return name && name !== "لم يتم التواصل"
+        const name = canonicalStatusName(status.name);
+        return name && name !== "لم يتم التواصل" &&
+          name !== "حضر اليوم" && name !== "لم يحضر اليوم"
           ? sum + numberValue(status.count)
           : sum;
       }, 0);
     }
 
-    function doctorBookingRate(doctor) {
-      const total = numberValue(doctor.total);
-      return total ? doctorBooked(doctor) / total : 0;
+    function readCampaignArchive() {
+      let saved;
+      let legacySaved;
+      try {
+        saved = localStorage.getItem(campaignArchiveKey);
+        legacySaved = localStorage.getItem(legacyCampaignArchiveKey);
+      } catch (error) {
+        console.error("تعذر الوصول إلى أرشيف تقارير الحملة.", error);
+        document.getElementById("archiveStatus").textContent =
+          "تعذر الوصول إلى الأرشيف المحلي؛ لم يتم تعديل بياناته.";
+        return null;
+      }
+      if (!saved && !legacySaved) return { version: 2, branches: Object.create(null) };
+
+      let archive;
+      let legacyArchive;
+      try {
+        if (saved) archive = JSON.parse(saved);
+        if (legacySaved && (!archive || archive.legacyMigrated !== true)) {
+          legacyArchive = JSON.parse(legacySaved);
+        }
+      } catch (error) {
+        console.error("تعذر قراءة أرشيف تقارير الحملة.", error);
+        document.getElementById("archiveStatus").textContent =
+          "تعذرت قراءة الأرشيف المحلي؛ لم يتم تعديل بياناته.";
+        return null;
+      }
+
+      if (saved) {
+        if (!archive || typeof archive !== "object" || Array.isArray(archive) ||
+          archive.version !== 2 || !archive.branches ||
+          typeof archive.branches !== "object" || Array.isArray(archive.branches)) {
+          const error = new TypeError("صيغة أرشيف تقارير الحملة غير صالحة.");
+          console.error(error);
+          document.getElementById("archiveStatus").textContent =
+            "صيغة الأرشيف المحلي غير صالحة؛ لم يتم تعديل بياناته.";
+          return null;
+        }
+        const branches = Object.create(null);
+        Object.keys(archive.branches).forEach(branch => {
+          branches[branch] = archive.branches[branch];
+        });
+        archive.branches = branches;
+      } else {
+        archive = { version: 2, branches: Object.create(null) };
+      }
+
+      if (legacySaved && archive.legacyMigrated !== true) {
+        if (!legacyArchive || typeof legacyArchive !== "object" ||
+          Array.isArray(legacyArchive)) {
+          const error = new TypeError("صيغة الأرشيف القديم غير صالحة.");
+          console.error(error);
+          document.getElementById("archiveStatus").textContent =
+            "صيغة الأرشيف القديم غير صالحة؛ لم يتم تعديل بياناته.";
+          return null;
+        }
+
+        for (const [date, snapshot] of Object.entries(legacyArchive)) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+            !snapshot || !Array.isArray(snapshot.doctors)) {
+            const error = new TypeError("صيغة الأرشيف القديم غير صالحة.");
+            console.error(error);
+            document.getElementById("archiveStatus").textContent =
+              "تعذرت قراءة بعض بيانات الأرشيف القديم؛ لم يتم تعديلها.";
+            return null;
+          }
+          const branch = typeof snapshot.branch === "string" && snapshot.branch.trim()
+            ? snapshot.branch.trim()
+            : "غير محدد";
+          if (!archive.branches[branch]) {
+            archive.branches[branch] = Object.create(null);
+          }
+          if (!archive.branches[branch][date]) {
+            archive.branches[branch][date] = snapshot;
+          }
+        }
+
+        archive.legacyMigrated = true;
+        try {
+          localStorage.setItem(campaignArchiveKey, JSON.stringify(archive));
+        } catch (error) {
+          console.error("تعذر حفظ ترحيل الأرشيف القديم.", error);
+          document.getElementById("archiveStatus").textContent =
+            "تعذر حفظ ترحيل الأرشيف القديم؛ لم يتم تعديل بياناته.";
+          return null;
+        }
+        try {
+          localStorage.removeItem(legacyCampaignArchiveKey);
+        } catch (error) {
+          console.error("تعذر حذف نسخة الأرشيف القديم بعد الترحيل.", error);
+          document.getElementById("archiveStatus").textContent =
+            "تم ترحيل الأرشيف، لكن تعذر حذف نسخته القديمة.";
+        }
+      }
+      return archive;
     }
 
-    function doctorBookingRatePercent(doctor) {
-      return percent(doctorBooked(doctor), numberValue(doctor.total));
+    function renderCampaignArchive(archive = readCampaignArchive()) {
+      const branchPicker = document.getElementById("archiveBranchPicker");
+      const branchReports = document.getElementById("archiveBranchReports");
+      const branchGrid = document.getElementById("archiveBranchGrid");
+      const reportList = document.getElementById("archiveReportsList");
+      const archiveSnapshot = document.getElementById("archiveSnapshot");
+      const archiveEmpty = document.getElementById("archiveEmpty");
+      const listEmpty = document.getElementById("archiveListEmpty");
+
+      if (!archive) {
+        selectedArchiveBranch = "";
+        selectedArchiveDate = "";
+        branchPicker.hidden = false;
+        branchReports.hidden = true;
+        branchGrid.innerHTML = "";
+        document.getElementById("archiveBranch").textContent = "لم يتم الاختيار";
+        document.getElementById("archiveStatus").textContent =
+          "تعذر قراءة الأرشيف؛ بياناتك الحالية لم تتغير.";
+        return;
+      }
+
+      const branches = [
+        ...branchNames,
+        ...Object.keys(archive.branches)
+          .filter(branch => branch && !branchNames.includes(branch))
+          .sort()
+      ];
+      branchGrid.innerHTML = branches.map((branch, index) => {
+        const reports = archive.branches[branch] || {};
+        const count = Object.keys(reports).filter(date =>
+          /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+          reports[date] && Array.isArray(reports[date].doctors)
+        ).length;
+        const countLabel = count === 0
+          ? "لا توجد تقارير"
+          : count === 1
+            ? "تقرير واحد محفوظ"
+            : `${count} تقارير محفوظة`;
+        return `
+          <button class="archive-branch-card" type="button"
+            style="--branch-index:${index}" data-archive-branch="${escapeAttribute(branch)}">
+            <strong>${escapeHtml(branch)}</strong>
+            <span class="archive-branch-count${count === 0 ? " is-empty" : ""}">${countLabel}</span>
+          </button>
+        `;
+      }).join("");
+
+      if (!branches.includes(selectedArchiveBranch)) {
+        selectedArchiveBranch = "";
+        selectedArchiveDate = "";
+      }
+      branchPicker.hidden = Boolean(selectedArchiveBranch);
+      branchReports.hidden = !selectedArchiveBranch;
+
+      if (!selectedArchiveBranch) {
+        document.getElementById("archiveBranch").textContent = "لم يتم الاختيار";
+        document.getElementById("archiveStatus").textContent =
+          "اختر فرعًا لعرض ملفاته المحفوظة.";
+        archiveSnapshot.hidden = true;
+        archiveEmpty.hidden = true;
+        return;
+      }
+
+      const reports = archive.branches[selectedArchiveBranch] || {};
+      const dates = Object.keys(reports)
+        .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+          reports[date] && Array.isArray(reports[date].doctors))
+        .sort((a, b) => b.localeCompare(a));
+      if (!dates.includes(selectedArchiveDate)) selectedArchiveDate = dates[0] || "";
+
+      document.getElementById("archiveBranch").textContent = selectedArchiveBranch;
+      document.getElementById("archiveSelectedBranch").textContent = selectedArchiveBranch;
+      document.getElementById("archiveStatus").textContent =
+        `عدد التقارير المحفوظة لهذا الفرع: ${dates.length}.`;
+      listEmpty.hidden = dates.length > 0;
+      reportList.innerHTML = dates.map(date => {
+        const snapshot = reports[date];
+        const totals = snapshot.totals || {};
+        const savedAt = snapshot.savedAt
+          ? new Date(snapshot.savedAt).toLocaleString("ar-EG")
+          : "وقت الحفظ غير متوفر";
+        return `
+          <div class="archive-report-item">
+            <button class="archive-report-card" type="button"
+              data-archive-date="${date}" aria-pressed="${date === selectedArchiveDate}">
+              <strong>تقرير <bdi dir="ltr">${date}</bdi></strong>
+              <span>${numberValue(totals.total)} رقم · ${numberValue(totals.booked)} حجز حملة</span>
+              <small>${escapeHtml(savedAt)}</small>
+            </button>
+            <button class="archive-delete-button" type="button"
+              data-delete-archive="${date}"
+              aria-label="حذف التقرير المحفوظ بتاريخ ${date} من فرع ${escapeAttribute(selectedArchiveBranch)}"
+              title="حذف التقرير من الأرشيف">حذف</button>
+          </div>
+        `;
+      }).join("");
+
+      if (!selectedArchiveDate) {
+        archiveSnapshot.hidden = true;
+        archiveEmpty.hidden = false;
+        archiveEmpty.textContent = "لا توجد تقارير محفوظة لهذا الفرع بعد.";
+        return;
+      }
+
+      const snapshot = reports[selectedArchiveDate];
+      if (!snapshot.totals) {
+        archiveSnapshot.hidden = true;
+        archiveEmpty.hidden = false;
+        archiveEmpty.textContent = "تعذر عرض هذا التقرير بسبب نقص بياناته.";
+        return;
+      }
+
+      archiveEmpty.hidden = true;
+      archiveSnapshot.hidden = false;
+      document.getElementById("archiveSnapshotDate").textContent = selectedArchiveDate;
+      document.getElementById("archiveTotal").textContent = snapshot.totals.total;
+      document.getElementById("archiveContacted").textContent = snapshot.totals.contacted;
+      document.getElementById("archiveNoContact").textContent = snapshot.totals.noContact;
+      document.getElementById("archiveCampaignBookings").textContent =
+        snapshot.totals.booked;
+      document.getElementById("archiveSavedAt").textContent =
+        `آخر تحديث لهذه النسخة: ${snapshot.savedAt ? new Date(snapshot.savedAt).toLocaleString("ar-EG") : "غير متوفر"}.`;
+
+      const rows = snapshot.doctors.map(doctor => {
+        const contacted = countedContacted(doctor);
+        const campaignBookings = doctorCampaignBookings(doctor);
+        return `
+          <tr>
+            <td data-label="الطبيب">${escapeHtml(doctor.name || "طبيب")}</td>
+            <td data-label="إجمالي الأرقام">${numberValue(doctor.total)}</td>
+            <td data-label="تم التواصل">${contacted}</td>
+            <td data-label="لم يتم التواصل">${countedNoContact(doctor)}</td>
+            <td data-label="حجوزات الحملة">${campaignBookings}</td>
+            <td data-label="نسبة حجز الحملة">${percent(campaignBookings, contacted)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("archiveComparisonBody").innerHTML = rows + `
+        <tr class="total-row">
+          <td data-label="الطبيب">الإجمالي</td>
+          <td data-label="إجمالي الأرقام">${snapshot.totals.total}</td>
+          <td data-label="تم التواصل">${snapshot.totals.contacted}</td>
+          <td data-label="لم يتم التواصل">${snapshot.totals.noContact}</td>
+          <td data-label="حجوزات الحملة">${snapshot.totals.booked}</td>
+          <td data-label="نسبة حجز الحملة">${percent(snapshot.totals.booked, snapshot.totals.contacted)}</td>
+        </tr>
+      `;
     }
 
-    function render(renderCards = true) {
+    function saveCampaignArchive() {
+      const reportDate = headerDate.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(reportDate)) return false;
+
+      const archive = readCampaignArchive();
+      if (!archive) return false;
+      const branch = reportBranch.value.trim() || "غير محدد";
+      if (!archive.branches[branch]) {
+        archive.branches[branch] = Object.create(null);
+      }
+      const snapshotDoctors = doctors.map(doctor => ({
+        name: doctor.name,
+        total: numberValue(doctor.total),
+        campaignBookings: doctorCampaignBookings(doctor),
+        statuses: doctor.statuses.map(status => ({
+          name: canonicalStatusName(status.name),
+          count: numberValue(status.count)
+        }))
+      }));
+      archive.branches[branch][reportDate] = {
+        reportDate,
+        branch,
+        savedAt: new Date().toISOString(),
+        totals: {
+          total: snapshotDoctors.reduce((sum, doctor) => sum + doctor.total, 0),
+          contacted: snapshotDoctors.reduce((sum, doctor) => sum + countedContacted(doctor), 0),
+          noContact: snapshotDoctors.reduce((sum, doctor) => sum + countedNoContact(doctor), 0),
+          booked: snapshotDoctors.reduce((sum, doctor) => sum + doctor.campaignBookings, 0)
+        },
+        doctors: snapshotDoctors
+      };
+
+      try {
+        localStorage.setItem(campaignArchiveKey, JSON.stringify(archive));
+      } catch (error) {
+        console.error("تعذر حفظ أرشيف تقارير الحملة.", error);
+        document.getElementById("archiveStatus").textContent =
+          "تعذر حفظ نسخة الأرشيف؛ بيانات الحملة الحالية ما زالت محفوظة.";
+        return false;
+      }
+      renderCampaignArchive(archive);
+      return true;
+    }
+
+    function initializeCampaignScene() {
+      const host = document.getElementById("campaignScene");
+      if (!host) return;
+      if (!window.THREE) {
+        console.error("تعذر تحميل ملف Three.js المحلي؛ ستبقى بقية وظائف الموقع متاحة.");
+        host.hidden = true;
+        return;
+      }
+
+      const THREE = window.THREE;
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: true,
+          powerPreference: "low-power"
+        });
+      } catch (error) {
+        console.error("تعذر تشغيل حركة Three.js على هذا الجهاز.", error);
+        host.hidden = true;
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const width = Math.max(host.clientWidth, 1);
+      const height = Math.max(host.clientHeight, 1);
+      const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 40);
+      camera.position.z = 7;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setClearColor(0x000000, 0);
+      renderer.setSize(width, height, false);
+      host.appendChild(renderer.domElement);
+
+      const orbitGroup = new THREE.Group();
+      scene.add(orbitGroup);
+
+      const coreAura = new THREE.Mesh(
+        new THREE.SphereGeometry(0.52, 16, 12),
+        new THREE.MeshBasicMaterial({
+          color: 0x54cfff,
+          transparent: true,
+          opacity: 0.14,
+          wireframe: true
+        })
+      );
+      orbitGroup.add(coreAura);
+
+      const core = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 20, 16),
+        new THREE.MeshBasicMaterial({
+          color: 0xb8f1ff,
+          transparent: true,
+          opacity: 0.82
+        })
+      );
+      orbitGroup.add(core);
+
+      const wireframe = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.05, 1),
+        new THREE.MeshBasicMaterial({
+          color: 0xc3e6ff,
+          transparent: true,
+          opacity: 0.34,
+          wireframe: true
+        })
+      );
+      orbitGroup.add(wireframe);
+
+      const ringMaterial = new THREE.MeshBasicMaterial({
+        color: 0xe7f5ff,
+        transparent: true,
+        opacity: 0.52
+      });
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.72, 0.012, 5, 96),
+        ringMaterial
+      );
+      ring.rotation.set(0.7, 0.2, 0.55);
+      orbitGroup.add(ring);
+
+      const secondRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.35, 0.009, 5, 80),
+        new THREE.MeshBasicMaterial({
+          color: 0x8fdcff,
+          transparent: true,
+          opacity: 0.52
+        })
+      );
+      secondRing.rotation.set(1.05, 0.65, 0.15);
+      orbitGroup.add(secondRing);
+
+      const particleCount = 44;
+      const particlePositions = new Float32Array(particleCount * 3);
+      for (let index = 0; index < particleCount; index += 1) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 1.55 + Math.random() * 0.8;
+        particlePositions[index * 3] = Math.cos(angle) * radius;
+        particlePositions[index * 3 + 1] = (Math.random() - 0.5) * 2.2;
+        particlePositions[index * 3 + 2] = Math.sin(angle) * radius * 0.45;
+      }
+      const particlesGeometry = new THREE.BufferGeometry();
+      particlesGeometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(particlePositions, 3)
+      );
+      const particles = new THREE.Points(
+        particlesGeometry,
+        new THREE.PointsMaterial({
+          color: 0xffffff,
+          size: 0.035,
+          transparent: true,
+          opacity: 0.75
+        })
+      );
+      orbitGroup.add(particles);
+
+      const orbiters = [0, 1, 2].map(index => {
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(index === 1 ? 0.065 : 0.045, 10, 8),
+          new THREE.MeshBasicMaterial({
+            color: [0xffffff, 0x8fe6ff, 0xc3b8ff][index],
+            transparent: true,
+            opacity: 0.92
+          })
+        );
+        orbitGroup.add(mesh);
+        return {
+          mesh,
+          radius: 1.48 + index * 0.19,
+          speed: 0.48 + index * 0.16,
+          phase: index * Math.PI * 2 / 3,
+          height: 0.24 + index * 0.12
+        };
+      });
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const clock = new THREE.Clock();
+      let frameId = 0;
+      const drawFrame = () => {
+        frameId = 0;
+        if (document.hidden || !host.clientWidth) return;
+
+        if (!reducedMotion) {
+          const elapsed = clock.getElapsedTime();
+          orbitGroup.rotation.y = elapsed * 0.07 + Math.sin(elapsed * 0.2) * 0.1;
+          orbitGroup.rotation.x = Math.sin(elapsed * 0.24) * 0.09;
+          wireframe.rotation.y = elapsed * 0.32;
+          wireframe.rotation.x = elapsed * 0.18;
+          ring.rotation.z = 0.55 + elapsed * 0.12;
+          secondRing.rotation.z = 0.15 - elapsed * 0.17;
+          particles.rotation.y = -elapsed * 0.1;
+          core.scale.setScalar(1 + Math.sin(elapsed * 1.8) * 0.07);
+          coreAura.scale.setScalar(1 + Math.sin(elapsed * 1.2) * 0.09);
+
+          orbiters.forEach(orbiter => {
+            const angle = elapsed * orbiter.speed + orbiter.phase;
+            orbiter.mesh.position.set(
+              Math.cos(angle) * orbiter.radius,
+              Math.sin(angle * 0.72) * orbiter.height,
+              Math.sin(angle) * orbiter.radius * 0.42
+            );
+          });
+        }
+
+        renderer.render(scene, camera);
+        if (!reducedMotion) frameId = requestAnimationFrame(drawFrame);
+      };
+
+      const resize = () => {
+        const nextWidth = Math.max(host.clientWidth, 1);
+        const nextHeight = Math.max(host.clientHeight, 1);
+        camera.aspect = nextWidth / nextHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nextWidth, nextHeight, false);
+        renderer.render(scene, camera);
+        if (!reducedMotion && !frameId && !document.hidden && host.clientWidth) {
+          frameId = requestAnimationFrame(drawFrame);
+        }
+      };
+
+      window.addEventListener("resize", resize, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          cancelAnimationFrame(frameId);
+          frameId = 0;
+        } else {
+          drawFrame();
+        }
+      });
+      resize();
+      if (!frameId) drawFrame();
+    }
+
+    function render(renderCards = true, saveArchive = true) {
       doctors = doctors.map(normalizeDoctor);
       saveDoctors();
+      if (saveArchive) saveCampaignArchive();
 
       const totals = {
         total: doctors.reduce((sum, doctor) => sum + numberValue(doctor.total), 0),
-        booked: doctors.reduce((sum, doctor) => sum + doctorBooked(doctor), 0),
-        noContact: doctors.reduce((sum, doctor) => sum + doctorNoContact(doctor), 0),
-        contacted: doctors.reduce((sum, doctor) => sum + doctorContacted(doctor), 0)
+        booked: doctors.reduce((sum, doctor) => sum + doctorCampaignBookings(doctor), 0),
+        noContact: doctors.reduce((sum, doctor) => sum + countedNoContact(doctor), 0),
+        contacted: doctors.reduce((sum, doctor) => sum + countedContacted(doctor), 0),
+        statusOverage: doctors.reduce((sum, doctor) =>
+          sum + Math.max(0, doctorContacted(doctor) + doctorNoContact(doctor) - numberValue(doctor.total)), 0)
       };
 
       document.getElementById("totalNumbers").textContent = totals.total;
       document.getElementById("contactedNumbers").textContent = totals.contacted;
       document.getElementById("notContactedNumbers").textContent = totals.noContact;
       document.getElementById("bookedNumbers").textContent = totals.booked;
+      const analysisWarning = document.getElementById("analysisWarning");
+      analysisWarning.hidden = totals.statusOverage === 0;
+      analysisWarning.textContent = totals.statusOverage
+        ? `تنبيه: أعداد حالات التواصل تتجاوز إجمالي الأرقام بمقدار ${totals.statusOverage}. راجع أعداد الحالات في بطاقات الأطباء؛ تم حصر النسب ضمن إجمالي الأرقام.`
+        : "";
       document.getElementById("contactedPercent").textContent =
         `تم التواصل (${percent(totals.contacted, totals.total)})`;
       document.getElementById("notContactedPercent").textContent =
         `لم يتم التواصل (${percent(totals.noContact, totals.total)})`;
       document.getElementById("bookedPercent").textContent =
-        `نسبة الحجوزات من الإجمالي (${percent(totals.booked, totals.total)})`;
-
-      const ranked = doctors
-        .map(doctor => ({
-          doctor,
-          rate: doctorBookingRate(doctor)
-        }))
-        .sort((a, b) => b.rate - a.rate);
-
-      document.getElementById("comparisonBody").innerHTML = ranked.map(({ doctor }) => `
-        <tr>
-          <td data-label="الطبيب">${escapeHtml(doctor.name || "طبيب")}</td>
-          <td data-label="إجمالي الأرقام">${numberValue(doctor.total)}</td>
-          <td data-label="تم التواصل">${doctorContacted(doctor)}</td>
-          <td data-label="لم يتم التواصل">${doctorNoContact(doctor)}</td>
-          <td data-label="الحجوزات">${doctorBooked(doctor)}</td>
-          <td data-label="نسبة الحجز من إجمالي الأرقام">${doctorBookingRatePercent(doctor)}</td>
-        </tr>
-      `).join("") + `
-        <tr class="total-row">
-          <td data-label="الطبيب">الإجمالي</td>
-          <td data-label="إجمالي الأرقام">${totals.total}</td>
-          <td data-label="تم التواصل">${totals.contacted}</td>
-          <td data-label="لم يتم التواصل">${totals.noContact}</td>
-          <td data-label="الحجوزات">${totals.booked}</td>
-          <td data-label="نسبة الحجز من إجمالي الأرقام">${percent(totals.booked, totals.total)}</td>
-        </tr>
-      `;
-
-      const aggregateStatuses = new Map();
-      doctors.forEach(doctor => {
-        doctor.statuses.forEach(status => {
-          const label = normalizeStatusName(status.name);
-          if (!label) return;
-          const key = label.toLocaleLowerCase();
-          const existing = aggregateStatuses.get(key);
-          aggregateStatuses.set(key, {
-            label: existing ? existing.label : label,
-            count: (existing ? existing.count : 0) + numberValue(status.count)
-          });
-        });
-      });
-
-      document.getElementById("statusBody").innerHTML = aggregateStatuses.size
-        ? [...aggregateStatuses.values()].map(({ label, count }) => `
-            <tr>
-              <td data-label="الحالة">${escapeHtml(label)}</td>
-              <td data-label="العدد">${count}</td>
-              <td data-label="النسبة من الإجمالي">${percent(count, totals.total)}</td>
-            </tr>
-          `).join("")
-        : `<tr class="empty-row"><td colspan="3">أضيفي الحالات من بطاقة كل طبيب</td></tr>`;
+        `حجوزات الحملة من المتواصل معهم (${percent(totals.booked, totals.contacted)})`;
+      renderDoctorComparison(totals);
 
       if (renderCards) {
-        renderDoctorCards(ranked[0]?.doctor);
+        renderDoctorCards();
       } else {
         document.querySelectorAll("[data-contacted-count]").forEach(element => {
           const index = Number(element.dataset.contactedCount);
           if (doctors[index]) element.textContent = doctorContacted(doctors[index]);
         });
-        document.querySelectorAll(".doctor-card").forEach((card, index) => {
-          card.classList.toggle("best", doctors[index] === ranked[0]?.doctor);
-        });
       }
-      renderRecommendations(ranked[0]?.doctor, totals);
+      renderRecommendations(totals);
+      renderBookingsPage();
     }
 
-    function renderDoctorCards(bestDoctor) {
+    function renderDoctorComparison(totals) {
+      const ranked = doctors
+        .map(doctor => ({ doctor, rate: doctorCampaignBookingRate(doctor) }))
+        .sort((a, b) => b.rate - a.rate);
+      const rows = ranked.map(({ doctor }) => `
+          <tr>
+            <td data-label="الطبيب">${escapeHtml(doctor.name || "طبيب")}</td>
+            <td data-label="إجمالي الأرقام">${numberValue(doctor.total)}</td>
+            <td data-label="تم التواصل">${countedContacted(doctor)}</td>
+            <td data-label="لم يتم التواصل">${countedNoContact(doctor)}</td>
+            <td data-label="حجوزات الحملة">${doctorCampaignBookings(doctor)}</td>
+            <td data-label="نسبة حجز الحملة من المتواصل معهم">${percent(doctorCampaignBookings(doctor), countedContacted(doctor))}</td>
+          </tr>
+        `).join("");
+
+      document.getElementById("comparisonBody").innerHTML = rows + `
+        <tr class="total-row">
+          <td data-label="الطبيب">الإجمالي</td>
+          <td data-label="إجمالي الأرقام">${totals.total}</td>
+          <td data-label="تم التواصل">${totals.contacted}</td>
+          <td data-label="لم يتم التواصل">${totals.noContact}</td>
+          <td data-label="حجوزات الحملة">${totals.booked}</td>
+          <td data-label="نسبة حجز الحملة من المتواصل معهم">${percent(totals.booked, totals.contacted)}</td>
+        </tr>
+      `;
+    }
+
+    function renderDoctorCards() {
       const grid = document.getElementById("doctorGrid");
       grid.innerHTML = doctors.map((doctor, index) => `
-        <article class="doctor-card ${doctor === bestDoctor ? "best" : ""} ${
+        <article class="doctor-card ${
           animateInitialCards || index === nextAnimatedDoctorIndex ? "entering" : ""
         }">
           <div class="doctor-head">
@@ -2719,6 +5573,13 @@
             <button class="remove-doctor" type="button" data-remove="${index}" title="حذف الطبيب">×</button>
           </div>
           <div class="status-grid">
+            <div class="campaign-booking-entry">
+              <span>
+                <strong>حجوزات الحملة</strong>
+                <small>عدد الحجوزات الناتجة عن الحملة</small>
+              </span>
+              <input class="number-input campaign-booking-input" data-doctor-index="${index}" data-field="campaignBookings" type="number" inputmode="numeric" min="0" step="1" value="${doctorCampaignBookings(doctor)}" aria-label="حجوزات الحملة للطبيب">
+            </div>
             ${doctor.statuses.map((status, statusIndex) => `
               <div class="status-entry">
                 <input class="status-name" data-doctor-index="${index}" data-status-index="${statusIndex}" data-field="statusName" type="text" value="${escapeAttribute(status.name)}" placeholder="اسم الحالة" aria-label="اسم الحالة">
@@ -2735,21 +5596,132 @@
       nextAnimatedDoctorIndex = null;
     }
 
-    function renderRecommendations(bestDoctor, totals) {
+    function renderRecommendations(totals) {
       const text = document.getElementById("recommendationsText");
       if (text.dataset.userEdited !== "true" || !text.value) {
-        const weakest = [...doctors].sort((a, b) => {
-          return doctorBookingRate(a) - doctorBookingRate(b);
-        })[0];
         const whatsapp = allStatusCount("تواصل / إرسال واتساب");
         const repeated = allStatusCount("مكرر");
         text.value =
-          `1. أفضل أداء: ${bestDoctor?.name || "غير محدد"} بأعلى نسبة حجز من إجمالي الأرقام (${bestDoctor ? doctorBookingRatePercent(bestDoctor) : "0.0%"}) بواقع ${bestDoctor ? doctorBooked(bestDoctor) : 0} حجوزات.\n` +
-          `2. أضعف نتيجة: ${weakest?.name || "غير محدد"} — يوصى بإعادة مراجعة توزيع الأرقام والأوقات المناسبة للاتصال.\n` +
-          `3. أرقام لم يتم التواصل معها (${totals.noContact} رقم): يوصى بإتمام التواصل معها في أقرب وقت.\n` +
-          `4. الأرقام المكررة (${repeated} رقم): يفضل مراجعة فلترة الأرقام قبل التوزيع.\n` +
-          `5. حالات التواصل عبر واتساب (${whatsapp} حالة): تحتاج متابعة لتحويلها إلى حجوزات.`;
+          `1. حجوزات الحملة: ${totals.booked} حجز من أصل ${totals.contacted} رقم تم التواصل معه (${percent(totals.booked, totals.contacted)}).\n` +
+          `2. أرقام لم يتم التواصل معها (${totals.noContact} رقم): يوصى بإتمام التواصل معها في أقرب وقت.\n` +
+          `3. الأرقام المكررة (${repeated} رقم): يفضل مراجعة فلترة الأرقام قبل التوزيع.\n` +
+          `4. حالات التواصل عبر واتساب (${whatsapp} حالة): تحتاج متابعة لتحويلها إلى حجوزات حملة.`;
       }
+    }
+
+    function bookingRecords() {
+      return doctors.flatMap((doctor, doctorIndex) =>
+        doctor.appointments.map((appointment, appointmentIndex) => ({
+          doctor,
+          doctorIndex,
+          appointment,
+          appointmentIndex
+        }))
+      ).sort((a, b) => b.appointment.date.localeCompare(a.appointment.date));
+    }
+
+    function renderBookingsPage() {
+      const records = bookingRecords();
+      document.getElementById("bookingsCurrentBranch").textContent =
+        reportBranch.value.trim() || "غير محدد";
+
+      const doctorFilter = document.getElementById("bookingDoctorFilter");
+      const selectedDoctorFilter = doctorFilter.value;
+      doctorFilter.innerHTML = `<option value="">كل الأطباء</option>` + doctors.map((doctor, index) =>
+        `<option value="${index}">${escapeHtml(doctor.name || "طبيب")}</option>`
+      ).join("");
+      if (doctors[selectedDoctorFilter]) doctorFilter.value = selectedDoctorFilter;
+
+      const bookingDoctor = document.getElementById("bookingDoctor");
+      const selectedBookingDoctor = bookingDoctor.value;
+      bookingDoctor.innerHTML = `<option value="">اختر الطبيب</option>` + doctors.map((doctor, index) =>
+        `<option value="${index}">${escapeHtml(doctor.name || "طبيب")}</option>`
+      ).join("");
+      if (doctors[selectedBookingDoctor]) bookingDoctor.value = selectedBookingDoctor;
+
+      const branches = branchChoices([
+        reportBranch.value.trim(),
+        ...records.map(record => record.appointment.branch.trim())
+      ]);
+      const branchFilter = document.getElementById("bookingBranchFilter");
+      const selectedBranch = branchFilter.value;
+      populateBranchSelect(branchFilter, selectedBranch, "كل الفروع", branches);
+
+      const bookingBranch = document.getElementById("bookingBranch");
+      populateBranchSelect(bookingBranch, bookingBranch.value, "اختر الفرع", branches);
+
+      renderBookingTable(records);
+    }
+
+    function renderBookingTable(records = bookingRecords()) {
+      const search = normalizeStatusName(document.getElementById("bookingSearch").value)
+        .toLocaleLowerCase();
+      const doctorFilter = document.getElementById("bookingDoctorFilter").value;
+      const branchFilter = document.getElementById("bookingBranchFilter").value;
+      const outcomeFilter = document.getElementById("bookingOutcomeFilter").value;
+      const dateFrom = document.getElementById("bookingDateFrom").value;
+      const dateTo = document.getElementById("bookingDateTo").value;
+      const filtered = records.filter(({ doctor, doctorIndex, appointment }) => {
+        const searchText = `${appointment.patientName} ${appointment.phone}`.toLocaleLowerCase();
+        return (!search || searchText.includes(search)) &&
+          (doctorFilter === "" || Number(doctorFilter) === doctorIndex) &&
+          (!branchFilter || appointment.branch === branchFilter) &&
+          (!outcomeFilter || appointment.outcome === outcomeFilter) &&
+          (!dateFrom || appointment.date >= dateFrom) &&
+          (!dateTo || appointment.date <= dateTo);
+      });
+      const attended = filtered.filter(record => record.appointment.outcome === "attended").length;
+      const noShow = filtered.filter(record => record.appointment.outcome === "noShow").length;
+      document.getElementById("bookingTotal").textContent = filtered.length;
+      document.getElementById("bookingAttended").textContent = attended;
+      document.getElementById("bookingNoShow").textContent = noShow;
+      document.getElementById("bookingPending").textContent =
+        filtered.length - attended - noShow;
+
+      document.getElementById("bookingTableBody").innerHTML = filtered.length
+        ? filtered.map(({ doctor, doctorIndex, appointment, appointmentIndex }) => {
+            const outcome = appointmentOutcomes.find(item => item.value === appointment.outcome);
+            return `
+              <tr>
+                <td data-label="تاريخ الحجز">${escapeHtml(appointment.date || "غير مسجل")}</td>
+                <td data-label="المراجع">${escapeHtml(appointment.patientName || "غير مسجل")}</td>
+                <td data-label="الهاتف">${escapeHtml(appointment.phone || "غير مسجل")}</td>
+                <td data-label="الفرع">${escapeHtml(appointment.branch || "غير محدد")}</td>
+                <td data-label="الطبيب">${escapeHtml(doctor.name || "طبيب")}</td>
+                <td data-label="الحالة"><span class="booking-status ${appointment.outcome}">${outcome.label}</span></td>
+                <td data-label="إجراءات">
+                  <div class="booking-row-actions">
+                    <button class="edit-booking" type="button" data-edit-doctor="${doctorIndex}" data-edit-appointment="${appointmentIndex}">تعديل</button>
+                    <button class="delete-booking" type="button" data-delete-doctor="${doctorIndex}" data-delete-appointment="${appointmentIndex}">حذف</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr class="empty-row"><td colspan="7">لا توجد حجوزات تطابق البحث</td></tr>`;
+    }
+
+    function openBookingForm(record = null) {
+      const form = document.getElementById("bookingForm");
+      form.reset();
+      document.getElementById("bookingId").value = record ? record.appointment.id : "";
+      document.getElementById("bookingFormTitle").textContent =
+        record ? "تعديل الحجز" : "إضافة حجز جديد";
+      document.getElementById("bookingPatientName").value =
+        record ? record.appointment.patientName : "";
+      document.getElementById("bookingPatientPhone").value =
+        record ? record.appointment.phone : "";
+      document.getElementById("bookingDate").value =
+        record ? record.appointment.date : localDateValue();
+      document.getElementById("bookingDoctor").value =
+        record ? String(record.doctorIndex) : (doctors.length ? "0" : "");
+      document.getElementById("bookingBranch").value =
+        record ? record.appointment.branch : reportBranch.value.trim();
+      document.getElementById("bookingOutcome").value =
+        record ? record.appointment.outcome : "booked";
+      form.hidden = false;
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("bookingPatientName").focus();
     }
 
     function escapeHtml(value) {
@@ -2763,8 +5735,7 @@
       return escapeHtml(value).replaceAll('"', "&quot;");
     }
 
-    document.getElementById("doctorGrid").addEventListener("input", event => {
-      const input = event.target;
+    function updateDoctorFromInput(input) {
       if (input.dataset.doctorIndex === undefined) return;
       const doctorIndex = Number(input.dataset.doctorIndex);
       const field = input.dataset.field;
@@ -2775,6 +5746,8 @@
         doctors[doctorIndex].name = input.value;
       } else if (field === "total") {
         doctors[doctorIndex].total = numberValue(input.value);
+      } else if (field === "campaignBookings") {
+        doctors[doctorIndex].campaignBookings = numberValue(input.value);
       } else if (statusIndex !== null && field === "statusName") {
         doctors[doctorIndex].statuses[statusIndex].name = input.value;
       } else if (statusIndex !== null && field === "statusCount") {
@@ -2783,6 +5756,10 @@
         return;
       }
       render(false);
+    }
+
+    document.getElementById("doctorGrid").addEventListener("input", event => {
+      updateDoctorFromInput(event.target);
     });
 
     document.getElementById("doctorGrid").addEventListener("focusin", event => {
@@ -2792,9 +5769,10 @@
     document.getElementById("doctorGrid").addEventListener("click", event => {
       const removeStatus = event.target.closest("[data-remove-status]");
       if (removeStatus) {
-        doctors[Number(removeStatus.dataset.removeStatus)].statuses.splice(
-          Number(removeStatus.dataset.statusIndex), 1
-        );
+        const doctorIndex = Number(removeStatus.dataset.removeStatus);
+        const statusIndex = Number(removeStatus.dataset.statusIndex);
+        if (attendanceStatusNames.includes(doctors[doctorIndex].statuses[statusIndex].name)) return;
+        doctors[doctorIndex].statuses.splice(statusIndex, 1);
         render();
         return;
       }
@@ -2825,9 +5803,183 @@
       doctors.push({
         name: "طبيب جديد",
         total: 0,
-        statuses: []
+        campaignBookings: 0,
+        statuses: [],
+        appointments: []
       });
       render();
+    });
+
+    function closeBookingForm() {
+      const form = document.getElementById("bookingForm");
+      form.reset();
+      form.hidden = true;
+      document.getElementById("bookingId").value = "";
+      document.getElementById("bookingFormError").hidden = true;
+    }
+
+    document.getElementById("newBookingButton").addEventListener("click", () => {
+      openBookingForm();
+    });
+
+    document.getElementById("cancelBookingButton").addEventListener("click", closeBookingForm);
+
+    document.getElementById("bookingPatientName").addEventListener("input", event => {
+      event.target.setCustomValidity("");
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const patientName = document.getElementById("bookingPatientName");
+      patientName.setCustomValidity(
+        patientName.value.trim() ? "" : "اكتب اسم المراجع."
+      );
+      if (!form.reportValidity()) return;
+
+      const appointmentId = document.getElementById("bookingId").value;
+      let existingRecord = null;
+      if (appointmentId) {
+        doctors.some((doctor, doctorIndex) => {
+          const appointmentIndex = doctor.appointments.findIndex(item => item.id === appointmentId);
+          if (appointmentIndex < 0) return false;
+          existingRecord = { doctorIndex, appointmentIndex, appointment: doctor.appointments[appointmentIndex] };
+          return true;
+        });
+        if (!existingRecord) {
+          const error = document.getElementById("bookingFormError");
+          error.textContent = "تعذّر العثور على الحجز. حدّث الصفحة وحاول مرة أخرى.";
+          error.hidden = false;
+          return;
+        }
+      }
+
+      const doctorIndex = Number(document.getElementById("bookingDoctor").value);
+      if (!doctors[doctorIndex]) return;
+
+      const updatedAppointment = normalizeAppointment({
+        id: appointmentId || newAppointmentId(),
+        date: document.getElementById("bookingDate").value,
+        patientName: patientName.value.trim(),
+        phone: document.getElementById("bookingPatientPhone").value.trim(),
+        branch: document.getElementById("bookingBranch").value.trim(),
+        outcome: document.getElementById("bookingOutcome").value
+      });
+
+      if (existingRecord) {
+        doctors[existingRecord.doctorIndex].appointments.splice(existingRecord.appointmentIndex, 1);
+      }
+      doctors[doctorIndex].appointments.push(updatedAppointment);
+      render();
+      closeBookingForm();
+    });
+
+    document.getElementById("bookingTableBody").addEventListener("click", event => {
+      const editButton = event.target.closest("[data-edit-appointment]");
+      if (editButton) {
+        const doctorIndex = Number(editButton.dataset.editDoctor);
+        const appointmentIndex = Number(editButton.dataset.editAppointment);
+        openBookingForm({
+          doctorIndex,
+          appointment: doctors[doctorIndex].appointments[appointmentIndex]
+        });
+        return;
+      }
+
+      const deleteButton = event.target.closest("[data-delete-appointment]");
+      if (!deleteButton) return;
+      if (!confirm("هل تريد حذف هذا الحجز؟")) return;
+      const doctorIndex = Number(deleteButton.dataset.deleteDoctor);
+      const appointmentIndex = Number(deleteButton.dataset.deleteAppointment);
+      const appointmentId = doctors[doctorIndex].appointments[appointmentIndex].id;
+      doctors[doctorIndex].appointments.splice(appointmentIndex, 1);
+      if (document.getElementById("bookingId").value === appointmentId) closeBookingForm();
+      render();
+    });
+
+    document.getElementById("bookingSearch").addEventListener("input", () => renderBookingTable());
+    [
+      "bookingDoctorFilter",
+      "bookingBranchFilter",
+      "bookingOutcomeFilter",
+      "bookingDateFrom",
+      "bookingDateTo"
+    ].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => renderBookingTable());
+    });
+
+    document.getElementById("toolbarActions").addEventListener("click", event => {
+      const button = event.target.closest("[data-page-target]");
+      if (!button) return;
+      const pageId = button.dataset.pageTarget;
+      document.querySelectorAll(".page-panel").forEach(panel => {
+        panel.hidden = panel.id !== pageId;
+      });
+      document.querySelectorAll(".toolbar-actions [data-page-target]").forEach(tab => {
+        const isCurrent = tab === button;
+        tab.classList.toggle("active", isCurrent);
+        if (isCurrent) tab.setAttribute("aria-current", "page");
+        else tab.removeAttribute("aria-current");
+      });
+      document.body.classList.toggle("showing-bookings", pageId === "bookingsPage");
+      document.body.classList.toggle("showing-dashboard", pageId === "dashboardPage");
+      if (pageId === "archivePage") {
+        selectedArchiveBranch = "";
+        selectedArchiveDate = "";
+        renderCampaignArchive();
+      }
+    });
+
+    document.getElementById("archiveBranchGrid").addEventListener("click", event => {
+      const branchButton = event.target.closest("[data-archive-branch]");
+      if (!branchButton) return;
+      selectedArchiveBranch = branchButton.dataset.archiveBranch;
+      selectedArchiveDate = "";
+      renderCampaignArchive();
+    });
+
+    document.getElementById("archiveReportsList").addEventListener("click", event => {
+      const deleteButton = event.target.closest("[data-delete-archive]");
+      if (deleteButton) {
+        const reportDate = deleteButton.dataset.deleteArchive;
+        const branch = selectedArchiveBranch;
+        if (!confirm(`هل تريد حذف تقرير ${reportDate} من أرشيف فرع ${branch}؟`)) return;
+
+        const archive = readCampaignArchive();
+        const reports = archive && archive.branches[branch];
+        if (!reports || !Object.prototype.hasOwnProperty.call(reports, reportDate)) {
+          document.getElementById("archiveStatus").textContent =
+            "لم يتم العثور على التقرير المطلوب حذفه.";
+          return;
+        }
+
+        delete reports[reportDate];
+        if (!Object.keys(reports).length) delete archive.branches[branch];
+        try {
+          localStorage.setItem(campaignArchiveKey, JSON.stringify(archive));
+        } catch (error) {
+          console.error("تعذر حذف التقرير من الأرشيف.", error);
+          document.getElementById("archiveStatus").textContent =
+            "تعذر حذف التقرير؛ لم يتم تغيير الأرشيف المحفوظ.";
+          return;
+        }
+        selectedArchiveDate = "";
+        renderCampaignArchive(archive);
+        document.getElementById("archiveStatus").textContent =
+          `تم حذف تقرير ${reportDate} من أرشيف فرع ${branch}.`;
+        return;
+      }
+
+      const reportButton = event.target.closest("[data-archive-date]");
+      if (!reportButton) return;
+      selectedArchiveDate = reportButton.dataset.archiveDate;
+      renderCampaignArchive();
+    });
+
+    document.getElementById("changeArchiveBranch").addEventListener("click", () => {
+      selectedArchiveBranch = "";
+      selectedArchiveDate = "";
+      renderCampaignArchive();
     });
 
     function syncPrintRecommendations() {
@@ -2847,7 +5999,8 @@
       localStorage.removeItem("campaignDoctors");
       localStorage.removeItem("campaignDoctorsV2");
       localStorage.removeItem("campaignDoctorsV3");
-      render();
+      localStorage.removeItem("campaignDoctorsV4");
+      render(true, false);
     });
 
     document.getElementById("recommendationsText").addEventListener("input", event => {
@@ -2858,14 +6011,7 @@
     const reportBranch = document.getElementById("reportBranch");
     const headerBranch = document.getElementById("headerBranch");
 
-    const today = new Date();
-    const localToday = [
-      today.getFullYear(),
-      String(today.getMonth() + 1).padStart(2, "0"),
-      String(today.getDate()).padStart(2, "0")
-    ].join("-");
-    headerDate.value = localToday;
-
+    headerDate.value = localDateValue();
     const savedDate = localStorage.getItem("campaignReportDate");
     if (savedDate && /^\d{4}-\d{2}-\d{2}$/.test(savedDate)) {
       headerDate.value = savedDate;
@@ -2873,22 +6019,48 @@
       localStorage.setItem("campaignReportDate", headerDate.value);
     }
 
-    const savedBranch = localStorage.getItem("campaignBranch");
-    if (savedBranch) {
-      reportBranch.value = savedBranch;
-      headerBranch.value = savedBranch;
-    }
+    const savedBranch = localStorage.getItem("campaignBranch") || "";
+    populateBranchSelect(reportBranch, savedBranch, "اختر الفرع");
+    populateBranchSelect(headerBranch, savedBranch, "اختر الفرع");
 
     headerDate.addEventListener("input", () => {
       localStorage.setItem("campaignReportDate", headerDate.value);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(headerDate.value)) return;
+      const archive = readCampaignArchive();
+      const branch = reportBranch.value.trim() || "غير محدد";
+      if (archive && !(archive.branches[branch] && archive.branches[branch][headerDate.value])) {
+        saveCampaignArchive();
+      } else {
+        renderCampaignArchive(archive);
+      }
     });
-    reportBranch.addEventListener("input", () => {
+    document.getElementById("saveArchiveBtn").addEventListener("click", () => {
+      const status = document.getElementById("archiveSaveStatus");
+      status.classList.remove("is-success", "is-error");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(headerDate.value)) {
+        status.textContent = "حدد تاريخ التقرير أولاً.";
+        status.classList.add("is-error");
+        return;
+      }
+      if (!saveCampaignArchive()) {
+        status.textContent = "تعذر حفظ التقرير في الأرشيف.";
+        status.classList.add("is-error");
+        return;
+      }
+      status.textContent = `تم حفظ تقرير ${headerDate.value} في الأرشيف.`;
+      status.classList.add("is-success");
+    });
+    reportBranch.addEventListener("change", () => {
       headerBranch.value = reportBranch.value;
       localStorage.setItem("campaignBranch", reportBranch.value);
+      saveCampaignArchive();
+      renderBookingsPage();
     });
-    headerBranch.addEventListener("input", () => {
+    headerBranch.addEventListener("change", () => {
       reportBranch.value = headerBranch.value;
       localStorage.setItem("campaignBranch", headerBranch.value);
+      saveCampaignArchive();
+      renderBookingsPage();
     });
 
     const menuToggle = document.getElementById("menuToggle");
@@ -2924,8 +6096,10 @@
 
     function applyTheme(theme) {
       document.body.classList.toggle("dark", theme === "dark");
-      themeToggle.textContent = theme === "dark" ? "☀️ الوضع الفاتح" : "🌙 الوضع الداكن";
-      themeToggle.setAttribute("aria-label", theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن");
+      const actionLabel = theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن";
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      themeToggle.setAttribute("aria-label", actionLabel);
+      themeToggle.title = actionLabel;
       localStorage.setItem("campaignTheme", theme);
     }
 
@@ -2947,8 +6121,10 @@
       if (paletteId === "purple") document.body.classList.add("palette-purple");
 
       const palette = palettes.find(item => item.id === paletteId) || palettes[0];
-      paletteToggle.textContent = `🎨 ${palette.label}`;
-      paletteToggle.setAttribute("aria-label", `تغيير اللون الحالي: ${palette.label}`);
+      const paletteLabel = `تغيير الثيم الحالي: ${palette.label}`;
+      paletteToggle.textContent = "🎨";
+      paletteToggle.setAttribute("aria-label", paletteLabel);
+      paletteToggle.title = paletteLabel;
       localStorage.setItem("campaignPalette", palette.id);
     }
 
@@ -2959,7 +6135,14 @@
       applyPalette(palettes[(currentIndex + 1) % palettes.length].id);
     });
 
-    render();
+    render(true, false);
+    initializeCampaignScene();
+    const initialArchive = readCampaignArchive();
+    const initialBranch = reportBranch.value.trim() || "غير محدد";
+    if (initialArchive && !(initialArchive.branches[initialBranch] &&
+      initialArchive.branches[initialBranch][headerDate.value])) {
+      saveCampaignArchive();
+    }
   </script>
 </body>
 </html>
